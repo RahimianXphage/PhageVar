@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "fresh_execution": true,
+  "commands": [
+    {
+      "label": "phagevar_T7",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "-m",
+        "phagevar",
+        "analyze",
+        "--msa",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/alignment.fasta",
+        "--genbank",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/reference.gbk",
+        "--reference-id",
+        "NC_001604.1",
+        "--outdir",
+        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T7"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "integrity_T7",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "-m",
+        "phagevar",
+        "run-verify",
+        "--run",
+        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T7"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "phagevar_T4",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "-m",
+        "phagevar",
+        "analyze",
+        "--msa",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/alignment.fasta",
+        "--genbank",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/reference.gbk",
+        "--reference-id",
+        "NC_000866.4",
+        "--outdir",
+        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "integrity_T4",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "-m",
+        "phagevar",
+        "run-verify",
+        "--run",
+        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "snpeff_build_and_SNV",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/run_snpeff.py",
+        "--jar",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
+        "--config",
+        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/base.config"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "score_SNVS",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/compare_annotations.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "snpeff_indels",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "/home/m_erfan/results-snpeff-comparison-wsl/indels/run_indels.py",
+        "--jar",
+        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
+        "--prior",
+        "/home/m_erfan/results-snpeff-comparison-wsl/snvs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "score_indels",
+      "argv": [
+        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "/home/m_erfan/results-snpeff-comparison-wsl/indels/compare_indels.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "protocol": {
+    "started_utc": "2026-11-15T21:44:51.616048+00:00",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+    "versions": {
+      "phagevar": "0.16.0a0",
+      "biopython": "1.88",
+      "numpy": "2.5.4"
+    },
+    "java": "openjdk version \"21.0.10\" 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+    "snpeff_version": "SnpEff\t5.4c\t2026-02-23",
+    "jar_sha256": "5e8f75cbf908a33c6fb2e65c81e66fe31236cb21bb0195541c4703d8202c22b3",
+    "package_checksums_sha256": "cc6183fd6c96a24b083817ad6fb05983931b6bf45329897529dbc1d71a910562",
+    "engine_files_verified": 21,
+    "mode": "Fresh PhageVar runs, fresh local SnpEff database builds and annotations; no retained annotation outputs used",
+    "endpoints": [
+      "feature-matched independent coding SNV terms and affected-codon AA pairs",
+      "independent indel broad families and protein prefix before first stop in two placements"
+    ],
+    "expected_scope": {
+      "eligible_SNV_CDS_rows": 29,
+      "explicit_SNV_AA_pairs": 22,
+      "indel_records": 16
+    },
+    "limits": [
+      "Controlled engineered cases, not an independent biological truth cohort or comparative superiority test.",
+      "Independent VCF records do not score combined haplotype effects.",
+      "Unknown alternate AA at seven start cases is not counted as an exact-AA agreement.",
+      "Two indel placements represent the same 16 events; prefix agreement is not full protein identity.",
+      "Runtime is descriptive; this runner is not a fair speed or memory benchmark."
+    ]
+  },
+  "SNV_summary": {
+    "SnpEff_version": "SnpEff\t5.4c\t2026-02-23",
+    "PhageVar_result_source": "Fresh PhageVar 0.16.0a0 runs on the frozen controlled MSAs in this local execution",
+    "core_coding_term_vocabulary": [
+      "initiator_codon_variant",
+      "missense_variant",
+      "start_lost",
+      "stop_gained",
+      "stop_lost",
+      "stop_retained_variant",
+      "synonymous_variant"
+    ],
+    "primary_eligibility": "Every PhageVar evaluated independent SNV effect with a nonempty CDS feature ID; missing/ambiguous SnpEff coding records and model differences remain explicit outcomes",
+    "SNV_input_records": 30,
+    "all_input_records_accounted_for": true,
+    "effect_feature_rows": 34,
+    "status_counts": {
+      "outside_CDS_scope_not_scored": 3,
+      "core_term_agreement": 29,
+      "PhageVar_unresolved_not_scored": 2
+    },
+    "eligible_evaluated_CDS_rows": 29,
+    "amino_acid_comparison_counts": {
+      "not_assessed": 5,
+      "SnpEff_does_not_specify_exact_alternate_amino_acid": 7,
+      "affected_codon_agreement": 22
+    },
+    "imported_feature_length_status_counts": {
+      "same_CDS_length": 336,
+      "different_CDS_length": 2
+    },
+    "per_family": {
+      "T7": {
+        "outside_CDS_scope_not_scored": 2,
+        "core_term_agreement": 12,
+        "PhageVar_unresolved_not_scored": 2
+      },
+      "T4": {
+        "outside_CDS_scope_not_scored": 1,
+        "core_term_agreement": 17
+      }
+    },
+    "limitations": [
+      "Concordance is not independent biological truth or evidence of superiority.",
+      "Primary comparison projects both outputs to core coding terms; extra SnpEff terms and warnings remain visible.",
+      "Start-codon HGVS with unknown alternate amino acid is not scored as an exact amino-acid disagreement.",
+      "Stop-loss comparison covers the affected reference codon, not downstream extension predictions.",
+      "Multi-SNV samples are annotated as independent records; combined-codon/haplotype effects are outside this comparison.",
+      "Unresolved PhageVar rows and outside-CDS scope are retained but not scored as concordant or discordant coding predictions.",
+      "No indels, structural events, real variant truth, sensitivity/specificity or comparative performance ranking are assessed."
+    ]
+  },
+  "indel_summary": {
+    "independent_indel_records": 16,
+    "effect_feature_rows": 16,
+    "original_event_class_counts": {
+      "insertion": 8,
+      "deletion": 8
+    },
+    "family_vocabulary": {
+      "frameshift": [
+        "frameshift_variant"
+      ],
+      "inframe_insertion": [
+        "conservative_inframe_insertion",
+        "disruptive_inframe_insertion",
+        "inframe_insertion"
+      ],
+      "inframe_deletion": [
+        "conservative_inframe_deletion",
+        "disruptive_inframe_deletion",
+        "inframe_deletion"
+      ]
+    },
+    "raw_representation_shift_records": 5,
+    "truth_placement_status_counts": {
+      "family_agreement": 16
+    },
+    "phagevar_placement_status_counts": {
+      "family_agreement": 16
+    },
+    "truth_protein_prefix_status_counts": {
+      "agreement": 16
+    },
+    "phagevar_protein_prefix_status_counts": {
+      "agreement": 16
+    },
+    "fine_SnpEff_term_change_records": 1,
+    "compensating_pairs": 2,
+    "limitations": [
+      "Targeted engineered cases, not a representative accuracy benchmark.",
+      "Broad frame families are compared; conservative/disruptive subtypes and other extra terms are retained.",
+      "SnpEff exported proteins are compared with the PhageVar prefix before the first stop, not full annotated-boundary translations.",
+      "Independent records do not assess SnpEff combined haplotype effects or genotype/phasing handling.",
+      "Net frame restoration does not establish protein identity or functional rescue; no annotator is treated as biological truth."
+    ]
+  },
+  "matches_previous_scoped_endpoints": {
+    "SNV": true,
+    "indel": true
+  }
+}

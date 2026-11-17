@@ -1,0 +1,37 @@
+name: PhageVar validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install . --no-deps
+      - run: python tools/verify_source.py
+      - run: python -m pip install pywfa==0.6.0
+        env:
+          CC: gcc
+          CXX: g++
+      - run: python -m pip check
+      - run: python -m pytest tests -q --junitxml=regression.xml
+      - run: python run_example.py --outdir ci-demo
+  windows-core-demo:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install biopython==1.88 numpy==2.5.4 .
+      - run: python tools/verify_source.py
+      - run: python -m pip check
+      - run: python run_example.py --outdir ci-demo

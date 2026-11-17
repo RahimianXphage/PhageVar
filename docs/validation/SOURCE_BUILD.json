@@ -1,0 +1,13 @@
+{
+  "source_wheel_built": true,
+  "source_sdist_built": true,
+  "wheel_engine_modules_match_frozen": 21,
+  "sdist_tests_and_fixtures_present": true,
+  "build_log": "source_build.log",
+  "installed_original_wheel_replaced": false,
+  "source_metadata_changes": [
+    "SPDX MIT license and explicit license file",
+    "setuptools>=77",
+    "explicit test and example inclusion in source archive"
+  ]
+}

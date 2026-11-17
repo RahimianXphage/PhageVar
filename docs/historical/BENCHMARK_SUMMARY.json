@@ -1,0 +1,183 @@
+{
+  "summary_version": "0.1.0",
+  "engine": "0.16.0a0",
+  "panel_rows": [
+    {
+      "panel": "U136B endpoints",
+      "study_group": "U136B",
+      "engine_evidence": "0.16.0a0",
+      "evidence_kind": "Known-paper event concordance",
+      "primary": {
+        "matched": 17,
+        "eligible": 17,
+        "unit": "event occurrences",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 15,
+        "eligible": 15,
+        "unit": "coding occurrences",
+        "status": "scored_concordance"
+      },
+      "limit": "Five paper isolates; known inputs, mixed haplotypes unresolved; no blind prediction or genome-wide callability claim.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "T3 local DNA",
+      "study_group": "Yehl_T3",
+      "engine_evidence": "0.16.0a0",
+      "evidence_kind": "Published local-DNA reconstruction",
+      "primary": {
+        "matched": 24,
+        "eligible": 24,
+        "unit": "source-consistent protein cases",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 25,
+        "eligible": 25,
+        "unit": "DNA-derived protein cases",
+        "status": "scored_concordance"
+      },
+      "limit": "Constructed local CDSs, not laboratory whole-genome assemblies; one source inconsistency retained outside primary denominator; five decomposition-sensitive queries.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "Bons substitutions",
+      "study_group": "Bons_2026",
+      "engine_evidence": "0.16.0a0",
+      "evidence_kind": "Deposited processed-genotype concordance",
+      "primary": {
+        "matched": 671,
+        "eligible": 671,
+        "unit": "variant genotypes",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 3587,
+        "eligible": 3587,
+        "unit": "SNV occurrences",
+        "status": "scored_concordance"
+      },
+      "limit": "671 variant genotypes plus one unchanged control; source coordinate run also checked. PhiX174 development-exposed.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "Bons insertions",
+      "study_group": "Bons_2026",
+      "engine_evidence": "0.16.0a0",
+      "evidence_kind": "Deposited processed-genotype concordance",
+      "primary": {
+        "matched": 212,
+        "eligible": 212,
+        "unit": "insertion-bearing genotypes",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 212,
+        "eligible": 212,
+        "unit": "normalized allele-set genotypes",
+        "status": "scored_concordance"
+      },
+      "limit": "Same Bons study as substitution row, not another independent cohort; eight unresolved CDS boundaries per fixed alignment; source-placement comparison adds mapping sensitivity.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "Yuan deletion assemblies",
+      "study_group": "Yuan_2022",
+      "engine_evidence": "0.16.0a0",
+      "evidence_kind": "Deposited assembly recovery",
+      "primary": {
+        "matched": 2,
+        "eligible": 2,
+        "unit": "mutant genomes",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 52,
+        "eligible": 52,
+        "unit": "conditional CDS protein pairs",
+        "status": "scored_concordance"
+      },
+      "limit": "23 fully absent CDS checks included in 52 protein pairs. Breakpoint accuracy unscored; terminal/provenance warnings retained. Four executions are two genomes, not four biological cases.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "SnpEff controlled SNVs",
+      "study_group": "controlled_comparator",
+      "engine_evidence": "0.16.0a0 transferred over exact refreshed tables",
+      "evidence_kind": "Software comparator concordance",
+      "primary": {
+        "matched": 29,
+        "eligible": 29,
+        "unit": "eligible independent coding rows",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 22,
+        "eligible": 22,
+        "unit": "explicit affected-codon AA pairs",
+        "status": "scored_concordance"
+      },
+      "limit": "SnpEff 5.4c retained outputs; seven start cases do not specify exact alternate amino acid; full protein and biological accuracy not scored.",
+      "biological_accuracy_estimated": false
+    },
+    {
+      "panel": "SnpEff controlled indels",
+      "study_group": "controlled_comparator",
+      "engine_evidence": "0.16.0a0 transferred over exact refreshed tables",
+      "evidence_kind": "Software comparator concordance",
+      "primary": {
+        "matched": 16,
+        "eligible": 16,
+        "unit": "independent indel records",
+        "status": "scored_concordance"
+      },
+      "secondary": {
+        "matched": 16,
+        "eligible": 16,
+        "unit": "protein prefixes before first stop",
+        "status": "scored_concordance"
+      },
+      "limit": "Same 16 events under two representation views, not 32 events; full proteins and combined haplotypes not scored.",
+      "biological_accuracy_estimated": false
+    }
+  ],
+  "U136B_evidence_layers": {
+    "historical_score_preserved": true,
+    "historical_VCF_inspection_flag": false,
+    "VCF_files_inspected": true,
+    "sample_depth_mapping_verified": true,
+    "targeted_read_review_complete": true,
+    "genome_wide_read_level_callability_validated": false,
+    "full_BAM_recount_performed_locally": false,
+    "read_review_groups": {
+      "UNRESOLVED_TECHNICAL_CONCERN": 7,
+      "PERSISTENT_MIXED_READ_EVIDENCE_UNPHASED": 3,
+      "UNRESOLVED_ALIGNMENT_COMPLEXITY": 1
+    },
+    "zero_depth_run_excluded_from_negative_truth": "SRR23231680",
+    "effect_on_frozen_event_score": "No change to known-paper event score; later evidence supplies provenance and retained uncertainty."
+  },
+  "counting_rules": [
+    "No pooled accuracy or combined biological sample denominator.",
+    "A/B agreement is computational consistency; repeated settings are not new biological samples.",
+    "Two Bons strata share one study group.",
+    "SnpEff is a software comparator; synthetic and source-derived cases are not independent biological truth.",
+    "Mixed, absent and unsupported evidence is never counted as confirmed reference."
+  ],
+  "release_assessment": {
+    "software_status": "experimental research alpha",
+    "consolidated_evidence_status": "scoped evidence available",
+    "general_biological_accuracy_claim": "not_established",
+    "general_release_ready": false,
+    "remaining_work": [
+      "Independent breakpoint/junction truth before biological deletion accuracy scores.",
+      "Broader independent holdouts and explicit eligibility/callability denominators.",
+      "Native Windows installation validation and larger-run resource validation.",
+      "Full downloadable complete-phage catalogue build/provenance audit and distribution.",
+      "Native VCF/GFF3, complex haplotype and structural-variant product interfaces remain outside validated MSA-first scope.",
+      "SnpEff/SnpSift product integration remains separate from retained comparator research."
+    ]
+  }
+}

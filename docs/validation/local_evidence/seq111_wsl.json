@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "meaning": "Computational reproducibility only; not a biological accuracy benchmark",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+  "versions": {
+    "phagevar": "0.16.0a0",
+    "biopython": "1.88",
+    "numpy": "2.5.4"
+  },
+  "reference_annotation": "Unmodified Seq111-new.genbank, 52 CDS; original 42-CDS file is not substituted",
+  "input_checksums_and_inverse_transforms": "PASS",
+  "checks": {
+    "refined/variants.tsv": "MATCH",
+    "refined/variant_effects.tsv": "MATCH",
+    "refined/consequences.tsv": "MATCH",
+    "refined/normalized_variants.tsv": "MATCH",
+    "refined/annotation_checks.tsv": "MATCH",
+    "fast/variants.tsv": "MATCH",
+    "fast/variant_effects.tsv": "MATCH",
+    "fast/consequences.tsv": "MATCH",
+    "fast/normalized_variants.tsv": "MATCH",
+    "fast/annotation_checks.tsv": "MATCH"
+  },
+  "candidate_guard_counts": {
+    "refined": {
+      "representation_or_end_guard": 68,
+      "outside_selected_guards": 6587
+    },
+    "fast": {
+      "representation_or_end_guard": 68,
+      "outside_selected_guards": 6602
+    }
+  },
+  "comparison": {
+    "schema_version": 1,
+    "software": "PhageVar",
+    "version": "0.16.0a0",
+    "reference_id": "Seq111",
+    "query_samples": 3,
+    "identical_ungapped_input_sequences_verified": true,
+    "same_MSA_file": false,
+    "haplotype_comparison_status_counts": {
+      "equivalent_sequence_different_event_decomposition": 2,
+      "not_evaluated_ambiguous_input": 1
+    },
+    "left_events": 6655,
+    "right_events": 6670,
+    "normalized_allele_key_status_counts": {
+      "same_normalized_allele_count": 6585,
+      "left_only": 70,
+      "right_only": 85
+    },
+    "matched_event_multiplicity": 6585,
+    "combined_CDS_status_counts": {
+      "same_protein_and_terms": 144,
+      "unresolved_in_one_or_both_runs": 12
+    },
+    "samples_with_allele_or_CDS_summary_disagreement": [
+      "ProP101",
+      "ProPHL009M11",
+      "ProPHL025M00"
+    ],
+    "samples_with_unresolved_CDS": [
+      "ProP101",
+      "ProPHL009M11",
+      "ProPHL025M00"
+    ],
+    "interpretation": "Agreement is computational consistency, not biological validation. Neither run is truth.",
+    "limitations": [
+      "Only independent SNVs/pure indels are normalized; equivalent complex decompositions can disagree.",
+      "Equivalent whole DNA does not resolve protein differences or historical event decomposition.",
+      "No consensus calls, ancestral changes, truth-based accuracy, or automatic choice of alignment.",
+      "CDS summaries are compared as reported on original alignment placements, not reannotated normalized alleles.",
+      "An absent CDS row is flagged as a presence disagreement; no baseline protein is invented.",
+      "Unresolved effects and existing end/boundary review statuses remain unresolved even when alleles agree."
+    ]
+  }
+}

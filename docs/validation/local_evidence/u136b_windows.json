@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "versions": {
+    "phagevar": "0.16.0a0",
+    "biopython": "1.88",
+    "numpy": "2.5.4"
+  },
+  "scope": "Existing five-isolate consensus-to-paper concordance, not a new independent biological cohort",
+  "engine_source_and_frozen_input_checks": "PASS",
+  "models": {
+    "A": {
+      "paper_event_occurrences": 17,
+      "called_event_occurrences": 17,
+      "matching_event_occurrences": 17,
+      "extra_definite_events": 0,
+      "missing_paper_events": 0,
+      "coding_occurrences_checked": 15,
+      "coding_occurrences_matching": 15,
+      "IUPAC_occurrences_retained": 4,
+      "combined_CDS_statuses": {
+        "evaluated": 7,
+        "unsupported": 1
+      },
+      "integrity_status": "verified"
+    },
+    "B": {
+      "paper_event_occurrences": 17,
+      "called_event_occurrences": 17,
+      "matching_event_occurrences": 17,
+      "extra_definite_events": 0,
+      "missing_paper_events": 0,
+      "coding_occurrences_checked": 15,
+      "coding_occurrences_matching": 15,
+      "IUPAC_occurrences_retained": 4,
+      "combined_CDS_statuses": {
+        "evaluated": 7,
+        "unsupported": 1
+      },
+      "integrity_status": "verified"
+    }
+  },
+  "limits": [
+    "No new VCF, depth or BAM inspection is performed by this runner.",
+    "Later inspection status is documented separately in provenance/CONSOLIDATED_EVIDENCE.json.",
+    "Reference-filled consensus does not establish genome-wide callability or absence of other variants.",
+    "Paper coding effects are sequence-derived annotations, not direct protein measurements.",
+    "Neither alignment is an experimental truth alignment; this is development-exposed evidence.",
+    "Both settings use the same five isolates and do not double the biological sample count.",
+    "Ambiguities and unresolved combined CDSs remain unresolved; no fitness or phenotype is predicted."
+  ]
+}

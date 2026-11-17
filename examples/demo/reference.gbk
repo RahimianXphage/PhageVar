@@ -1,0 +1,29 @@
+LOCUS       DEMO_REF                 121 bp    DNA     linear   UNK 01-JAN-1980
+DEFINITION  Synthetic overlapping-CDS demonstration, not a biological phage
+            genome.
+ACCESSION   DEMO_REF
+VERSION     DEMO_REF
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..93
+                     /locus_tag="demoA"
+                     /gene="demoA"
+                     /product="synthetic demonstration CDS"
+                     /transl_table=11
+                     /codon_start=1
+                     /translation="MQPFPIEPFTNVQPPDVFAQGEQPETQAEI"
+     CDS             47..121
+                     /locus_tag="demoB"
+                     /gene="demoB"
+                     /product="synthetic demonstration CDS"
+                     /transl_table=11
+                     /codon_start=1
+                     /translation="MSSLKANNRKPKLKSNRSSALLSA"
+ORIGIN
+        1 atgcaaccgt tcccgatcga accgttcacc aacgttcaac cgccggatgt cttcgctcaa
+       61 ggcgaacaac cggaaaccca agctgaaatc taaccgttct tcggcgctgc tttcggcatg
+      121 a
+//

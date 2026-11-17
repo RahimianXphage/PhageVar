@@ -1,0 +1,6 @@
+{
+  "yaml_parse": "passed",
+  "intended_jobs_present": true,
+  "hosted_execution": false,
+  "platform_execution_scope": "Linux equivalent regression commands passed; Windows demo evidence is user-run, not hosted CI"
+}

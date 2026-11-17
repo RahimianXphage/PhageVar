@@ -1,0 +1,20 @@
+{
+  "engine_version": "0.16.0a0",
+  "repository_layout": "standard src layout",
+  "engine_modules_unchanged": 21,
+  "regression": {
+    "passed": 282,
+    "failed": 0,
+    "skipped": 0
+  },
+  "demo_new_path": "passed",
+  "source_wheel_and_sdist_build": "passed",
+  "built_wheel_install_and_demo": "passed",
+  "source_archive_tests_and_fixtures": "verified",
+  "Markdown_relative_links": "all resolve",
+  "workflow_yaml": "parses",
+  "hosted_CI_run": false,
+  "public_repository_created": false,
+  "citation_author_metadata": "pending owner approval",
+  "historical_evidence_scope": "Prior source-distribution validation records remain historical; this record covers the reorganized repository."
+}

@@ -1,0 +1,215 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+  - wheel
+* Getting build dependencies for sdist...
+running egg_info
+creating src/phagevar.egg-info
+writing src/phagevar.egg-info/PKG-INFO
+writing dependency_links to src/phagevar.egg-info/dependency_links.txt
+writing entry points to src/phagevar.egg-info/entry_points.txt
+writing requirements to src/phagevar.egg-info/requires.txt
+writing top-level names to src/phagevar.egg-info/top_level.txt
+writing manifest file 'src/phagevar.egg-info/SOURCES.txt'
+reading manifest file 'src/phagevar.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/phagevar.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building sdist...
+running sdist
+running egg_info
+writing src/phagevar.egg-info/PKG-INFO
+writing dependency_links to src/phagevar.egg-info/dependency_links.txt
+writing entry points to src/phagevar.egg-info/entry_points.txt
+writing requirements to src/phagevar.egg-info/requires.txt
+writing top-level names to src/phagevar.egg-info/top_level.txt
+reading manifest file 'src/phagevar.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/phagevar.egg-info/SOURCES.txt'
+running check
+creating phagevar-0.16.0a0
+creating phagevar-0.16.0a0/examples
+creating phagevar-0.16.0a0/examples/demo
+creating phagevar-0.16.0a0/src/phagevar
+creating phagevar-0.16.0a0/src/phagevar.egg-info
+creating phagevar-0.16.0a0/tests
+copying files to phagevar-0.16.0a0...
+copying LICENSE -> phagevar-0.16.0a0
+copying MANIFEST.in -> phagevar-0.16.0a0
+copying README.md -> phagevar-0.16.0a0
+copying pyproject.toml -> phagevar-0.16.0a0
+copying examples/MSA.fasta -> phagevar-0.16.0a0/examples
+copying examples/make_example.py -> phagevar-0.16.0a0/examples
+copying examples/reference.gbk -> phagevar-0.16.0a0/examples
+copying examples/demo/MSA.fasta -> phagevar-0.16.0a0/examples/demo
+copying examples/demo/reference.gbk -> phagevar-0.16.0a0/examples/demo
+copying src/phagevar/__init__.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/__main__.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/alignment.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/annotation.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/boundaries.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/cli.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/comparison.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/core.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/database.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/effects.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/haplotypes.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/integrity.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/local_support.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/mapping_stability.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/msa_qc.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/ncbi_import.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/normalization.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/phylogeny.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/protein_audit.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/reporting.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar/review.py -> phagevar-0.16.0a0/src/phagevar
+copying src/phagevar.egg-info/PKG-INFO -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying src/phagevar.egg-info/SOURCES.txt -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying src/phagevar.egg-info/dependency_links.txt -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying src/phagevar.egg-info/entry_points.txt -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying src/phagevar.egg-info/requires.txt -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying src/phagevar.egg-info/top_level.txt -> phagevar-0.16.0a0/src/phagevar.egg-info
+copying tests/test_alignment.py -> phagevar-0.16.0a0/tests
+copying tests/test_annotation.py -> phagevar-0.16.0a0/tests
+copying tests/test_boundaries.py -> phagevar-0.16.0a0/tests
+copying tests/test_comparison.py -> phagevar-0.16.0a0/tests
+copying tests/test_core.py -> phagevar-0.16.0a0/tests
+copying tests/test_database.py -> phagevar-0.16.0a0/tests
+copying tests/test_effects.py -> phagevar-0.16.0a0/tests
+copying tests/test_haplotypes.py -> phagevar-0.16.0a0/tests
+copying tests/test_integrity.py -> phagevar-0.16.0a0/tests
+copying tests/test_joined_coordinate_reuse.py -> phagevar-0.16.0a0/tests
+copying tests/test_local_support.py -> phagevar-0.16.0a0/tests
+copying tests/test_mapping_stability.py -> phagevar-0.16.0a0/tests
+copying tests/test_msa_qc.py -> phagevar-0.16.0a0/tests
+copying tests/test_ncbi_import.py -> phagevar-0.16.0a0/tests
+copying tests/test_neutral_gap_columns.py -> phagevar-0.16.0a0/tests
+copying tests/test_normalization.py -> phagevar-0.16.0a0/tests
+copying tests/test_phylogeny.py -> phagevar-0.16.0a0/tests
+copying tests/test_protein_audit.py -> phagevar-0.16.0a0/tests
+copying tests/test_regression.py -> phagevar-0.16.0a0/tests
+copying tests/test_reporting.py -> phagevar-0.16.0a0/tests
+copying tests/test_review.py -> phagevar-0.16.0a0/tests
+Writing phagevar-0.16.0a0/setup.cfg
+Creating tar archive
+removing 'phagevar-0.16.0a0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+  - wheel
+* Getting build dependencies for wheel...
+running egg_info
+writing src/phagevar.egg-info/PKG-INFO
+writing dependency_links to src/phagevar.egg-info/dependency_links.txt
+writing entry points to src/phagevar.egg-info/entry_points.txt
+writing requirements to src/phagevar.egg-info/requires.txt
+writing top-level names to src/phagevar.egg-info/top_level.txt
+reading manifest file 'src/phagevar.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/phagevar.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/phagevar
+copying src/phagevar/review.py -> build/lib/phagevar
+copying src/phagevar/reporting.py -> build/lib/phagevar
+copying src/phagevar/protein_audit.py -> build/lib/phagevar
+copying src/phagevar/phylogeny.py -> build/lib/phagevar
+copying src/phagevar/normalization.py -> build/lib/phagevar
+copying src/phagevar/ncbi_import.py -> build/lib/phagevar
+copying src/phagevar/msa_qc.py -> build/lib/phagevar
+copying src/phagevar/mapping_stability.py -> build/lib/phagevar
+copying src/phagevar/local_support.py -> build/lib/phagevar
+copying src/phagevar/integrity.py -> build/lib/phagevar
+copying src/phagevar/haplotypes.py -> build/lib/phagevar
+copying src/phagevar/effects.py -> build/lib/phagevar
+copying src/phagevar/database.py -> build/lib/phagevar
+copying src/phagevar/core.py -> build/lib/phagevar
+copying src/phagevar/comparison.py -> build/lib/phagevar
+copying src/phagevar/cli.py -> build/lib/phagevar
+copying src/phagevar/boundaries.py -> build/lib/phagevar
+copying src/phagevar/annotation.py -> build/lib/phagevar
+copying src/phagevar/alignment.py -> build/lib/phagevar
+copying src/phagevar/__main__.py -> build/lib/phagevar
+copying src/phagevar/__init__.py -> build/lib/phagevar
+running egg_info
+writing src/phagevar.egg-info/PKG-INFO
+writing dependency_links to src/phagevar.egg-info/dependency_links.txt
+writing entry points to src/phagevar.egg-info/entry_points.txt
+writing requirements to src/phagevar.egg-info/requires.txt
+writing top-level names to src/phagevar.egg-info/top_level.txt
+reading manifest file 'src/phagevar.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/phagevar.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/phagevar
+copying build/lib/phagevar/__init__.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/__main__.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/alignment.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/annotation.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/boundaries.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/cli.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/comparison.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/core.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/database.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/effects.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/haplotypes.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/integrity.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/local_support.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/mapping_stability.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/msa_qc.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/ncbi_import.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/normalization.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/phylogeny.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/protein_audit.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/reporting.py -> build/bdist.linux-x86_64/wheel/./phagevar
+copying build/lib/phagevar/review.py -> build/bdist.linux-x86_64/wheel/./phagevar
+running install_egg_info
+Copying src/phagevar.egg-info to build/bdist.linux-x86_64/wheel/./phagevar-0.16.0a0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/phagevar-0.16.0a0.dist-info/WHEEL
+creating '/workspace/scratch/e2463094adbf/github-layout-build/.tmp-izk5splv/phagevar-0.16.0a0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'phagevar/__init__.py'
+adding 'phagevar/__main__.py'
+adding 'phagevar/alignment.py'
+adding 'phagevar/annotation.py'
+adding 'phagevar/boundaries.py'
+adding 'phagevar/cli.py'
+adding 'phagevar/comparison.py'
+adding 'phagevar/core.py'
+adding 'phagevar/database.py'
+adding 'phagevar/effects.py'
+adding 'phagevar/haplotypes.py'
+adding 'phagevar/integrity.py'
+adding 'phagevar/local_support.py'
+adding 'phagevar/mapping_stability.py'
+adding 'phagevar/msa_qc.py'
+adding 'phagevar/ncbi_import.py'
+adding 'phagevar/normalization.py'
+adding 'phagevar/phylogeny.py'
+adding 'phagevar/protein_audit.py'
+adding 'phagevar/reporting.py'
+adding 'phagevar/review.py'
+adding 'phagevar-0.16.0a0.dist-info/licenses/LICENSE'
+adding 'phagevar-0.16.0a0.dist-info/METADATA'
+adding 'phagevar-0.16.0a0.dist-info/WHEEL'
+adding 'phagevar-0.16.0a0.dist-info/entry_points.txt'
+adding 'phagevar-0.16.0a0.dist-info/top_level.txt'
+adding 'phagevar-0.16.0a0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built phagevar-0.16.0a0.tar.gz and phagevar-0.16.0a0-py3-none-any.whl

@@ -1,0 +1,34 @@
+{
+  "engine": "0.16.0a0",
+  "distribution": "GitHub source layout",
+  "historical_panel_snapshot": "historical/BENCHMARK_SUMMARY.json",
+  "local_report_inventory": {
+    "seq111_windows.json": {
+      "sha256": "fbe50eb689cc9c4af48035c1a5fba3d288e38399d391c45263b5ff3ed9b0fca5",
+      "passed": true,
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "seq111_wsl.json": {
+      "sha256": "d3aba9e132a1b7af916b303257dbb4bc1fd9545c938dfcebee151ff812a52bad",
+      "passed": true,
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    },
+    "snpeff_wsl.json": {
+      "sha256": "e64d82b9e90514e7160383aff3daff13f1a31d13ce40f335154a310c12250532",
+      "passed": true,
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    },
+    "u136b_windows.json": {
+      "sha256": "ffe4c84cbaa056fdc84aa6573b9393d3ca11329dcecdd0a43a8776aab68307f7",
+      "passed": true,
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "u136b_wsl.json": {
+      "sha256": "d540df301166af942cf7112abf1703c34551c87413d791abf2aa07d4526f1d54",
+      "passed": true,
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    }
+  },
+  "general_accuracy_established": false,
+  "snpeff_native_windows_tested": false
+}

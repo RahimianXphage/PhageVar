@@ -1,0 +1,26 @@
+{
+  "role": "Synthetic packaging example, not biological benchmark evidence",
+  "reference_id": "DEMO_REF",
+  "record_count": 6,
+  "alignment_columns": 124,
+  "expected_event_counts": {
+    "unchanged": {},
+    "one_SNV": {
+      "SNV": 1
+    },
+    "one_deletion": {
+      "deletion": 1
+    },
+    "three_base_insertion": {
+      "insertion": 1
+    },
+    "unknown_base": {}
+  },
+  "unknown_sample": "unknown_base",
+  "unknown_symbol": "N",
+  "notes": [
+    "An empty definite event set for unknown_base does not establish reference genotype.",
+    "Tree is a fabricated star for interface demonstration, not inferred phylogeny.",
+    "The two overlapping CDS models are artificial and use code 11."
+  ]
+}

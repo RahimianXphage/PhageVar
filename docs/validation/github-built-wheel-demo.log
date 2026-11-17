@@ -1,0 +1,55 @@
+{
+  "msa_qc_status": "review_required",
+  "msa_qc_override": false,
+  "samples": 6,
+  "reference_id": "DEMO_REF",
+  "reference_accession": "DEMO_REF",
+  "alignment_columns": 124,
+  "reference_bases": 121,
+  "variable_alignment_columns": 5,
+  "variant_calls": 3,
+  "variant_classes": {
+    "SNV": 1,
+    "deletion": 1,
+    "insertion": 1
+  },
+  "consequences": 8,
+  "variant_effect_rows": 6,
+  "effect_statuses": {
+    "evaluated": 6
+  },
+  "combined_CDS_statuses": {
+    "evaluated": 6,
+    "unsupported": 2
+  },
+  "ambiguous_bases_per_sequence": {
+    "DEMO_REF": 0,
+    "unchanged": 0,
+    "one_SNV": 0,
+    "one_deletion": 0,
+    "three_base_insertion": 0,
+    "unknown_base": 1
+  },
+  "per_sample": {
+    "unchanged": {},
+    "one_SNV": {
+      "SNV": 1
+    },
+    "one_deletion": {
+      "deletion": 1
+    },
+    "three_base_insertion": {
+      "insertion": 1
+    },
+    "unknown_base": {}
+  }
+}
+{
+  "status": "verified",
+  "verified_files": 22,
+  "problems": [],
+  "untracked_entries": [],
+  "meaning": "Integrity only; not authenticity or biological accuracy"
+}
+Example checks passed: three definite events; unchanged control clear; unknown base remains unresolved.
+Read: github-built-wheel-demo/run_summary.md

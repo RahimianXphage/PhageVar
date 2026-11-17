@@ -1,0 +1,20 @@
+LOCUS       TEST_PHAGE                15 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Synthetic phage example.
+ACCESSION   TEST_PHAGE
+VERSION     TEST_PHAGE.1
+KEYWORDS    .
+SOURCE      .
+  ORGANISM  .
+            .
+FEATURES             Location/Qualifiers
+     CDS             1..15
+                     /gene="testA"
+                     /locus_tag="testA"
+                     /transl_table=11
+     CDS             complement(2..13)
+                     /gene="testB"
+                     /locus_tag="testB"
+                     /transl_table=11
+ORIGIN
+        1 atgaaacctg cttaa
+//
