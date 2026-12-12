@@ -6,10 +6,10 @@ jobs:
   linux-regression:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
@@ -25,13 +25,15 @@ jobs:
   windows-core-demo:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install biopython==1.88 numpy==2.5.4 .
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install . --no-deps
       - run: python tools/verify_source.py
       - run: python -m pip check
+      - run: python -m pytest tests -q
       - run: python run_example.py --outdir ci-demo

@@ -5,100 +5,100 @@
     {
       "label": "phagevar_T7",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
         "-m",
         "phagevar",
         "analyze",
         "--msa",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/alignment.fasta",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/alignment.fasta",
         "--genbank",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/reference.gbk",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T7/reference.gbk",
         "--reference-id",
         "NC_001604.1",
         "--outdir",
-        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T7"
+        "<USER_HOME>/results-snpeff-comparison-wsl/phagevar/T7"
       ],
       "exit_code": 0
     },
     {
       "label": "integrity_T7",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
         "-m",
         "phagevar",
         "run-verify",
         "--run",
-        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T7"
+        "<USER_HOME>/results-snpeff-comparison-wsl/phagevar/T7"
       ],
       "exit_code": 0
     },
     {
       "label": "phagevar_T4",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
         "-m",
         "phagevar",
         "analyze",
         "--msa",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/alignment.fasta",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/alignment.fasta",
         "--genbank",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/reference.gbk",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/inputs/T4/reference.gbk",
         "--reference-id",
         "NC_000866.4",
         "--outdir",
-        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T4"
+        "<USER_HOME>/results-snpeff-comparison-wsl/phagevar/T4"
       ],
       "exit_code": 0
     },
     {
       "label": "integrity_T4",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
         "-m",
         "phagevar",
         "run-verify",
         "--run",
-        "/home/m_erfan/results-snpeff-comparison-wsl/phagevar/T4"
+        "<USER_HOME>/results-snpeff-comparison-wsl/phagevar/T4"
       ],
       "exit_code": 0
     },
     {
       "label": "snpeff_build_and_SNV",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
-        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/run_snpeff.py",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/results-snpeff-comparison-wsl/snvs/run_snpeff.py",
         "--jar",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
         "--config",
-        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/base.config"
+        "<USER_HOME>/results-snpeff-comparison-wsl/snvs/base.config"
       ],
       "exit_code": 0
     },
     {
       "label": "score_SNVS",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
-        "/home/m_erfan/results-snpeff-comparison-wsl/snvs/compare_annotations.py"
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/results-snpeff-comparison-wsl/snvs/compare_annotations.py"
       ],
       "exit_code": 0
     },
     {
       "label": "snpeff_indels",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
-        "/home/m_erfan/results-snpeff-comparison-wsl/indels/run_indels.py",
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/results-snpeff-comparison-wsl/indels/run_indels.py",
         "--jar",
-        "/home/m_erfan/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
+        "<USER_HOME>/snpeff-comparison-pack/PhageVar-SnpEff-local-comparison-0.16.0a0/tools/snpEff.jar",
         "--prior",
-        "/home/m_erfan/results-snpeff-comparison-wsl/snvs"
+        "<USER_HOME>/results-snpeff-comparison-wsl/snvs"
       ],
       "exit_code": 0
     },
     {
       "label": "score_indels",
       "argv": [
-        "/home/m_erfan/miniconda3/envs/phagevar-test/bin/python",
-        "/home/m_erfan/results-snpeff-comparison-wsl/indels/compare_indels.py"
+        "<USER_HOME>/miniconda3/envs/phagevar-test/bin/python",
+        "<USER_HOME>/results-snpeff-comparison-wsl/indels/compare_indels.py"
       ],
       "exit_code": 0
     }

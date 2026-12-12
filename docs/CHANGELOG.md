@@ -1,5 +1,17 @@
 # Distribution changes
 
+## 0.16.1a0 — 12 December 2026
+
+Cross-platform hygiene, edge-case fixes and release-readiness cleanup:
+
+- Fixed Windows TSV writing (`newline=""`, `encoding="utf-8"`) in `local_support.py` and added explicit UTF-8 encoding across TSV/JSON I/O helpers.
+- Normalized provenance and checksum relative paths with POSIX separators (`.as_posix()`) in `ncbi_import.py` and `alignment.py`.
+- Validated `--tree` / `--tree-rooting` inputs in `core.py` before writing `msa_qc` reports; updated stale `Version 0.1` error message.
+- Added empty-sample guards in `reporting.py`, `local_support.py` and `cli.py`, plus symlink check on `db-search --out`.
+- Removed unused imports and dead local variables/parameters across engine modules while preserving public/test call signatures.
+- Updated `MANIFEST.in` to include `examples/demo/*.json` and `*.nwk`, sanitized local home paths in `docs/validation/local_evidence/snpeff_wsl.json`, updated `.gitignore`, and updated `.github/workflows/ci.yml` (stable action versions and Windows `pytest` run).
+- Regenerated `docs/FROZEN_ENGINE_SOURCE_SHA256.json` for `0.16.1a0`.
+
 ## rc1 — 16 November 2026
 
 English release candidate for engine 0.16.0a0. Includes the existing 282-test regression

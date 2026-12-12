@@ -20,3 +20,9 @@ htmlcov/
 *.whl
 *.zip
 *.tar.gz
+.DS_Store
+PhageVar_Analysis_Report.md
+skills/
+logs/
+Pipfile
+Pipfile.lock
