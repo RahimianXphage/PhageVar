@@ -10,6 +10,16 @@ from phagevar.integrity import BASE_FILES, INVENTORY, verify_run
 BASE = Path(__file__).resolve().parents[1] / 'examples'
 
 
+def _symlink_or_skip(link: Path, target: Path):
+    """Create a symlink, or skip on Windows without Developer Mode/admin privilege."""
+    try:
+        link.symlink_to(target)
+    except OSError as exc:
+        if getattr(exc, 'winerror', None) == 1314:
+            pytest.skip('Windows symlink creation requires Developer Mode or Administrator privileges')
+        raise
+
+
 @pytest.fixture
 def run(tmp_path):
     out = tmp_path / 'analysis'
@@ -41,7 +51,7 @@ def test_damaged_output(run, damage, tmp_path):
     elif damage == 'symlink':
         target = tmp_path / 'outside.tsv'
         target.write_bytes(original)
-        path.symlink_to(target)
+        _symlink_or_skip(path, target)
     report = verify_run(run)
     assert report['status'] == 'failed'
     assert any('variants.tsv' in p for p in report['problems'])
@@ -83,7 +93,7 @@ def test_unsealed_and_extra_entries(run):
 def test_inventory_symlink_rejected(run, tmp_path):
     target = tmp_path / 'checksums.json'
     shutil.move(run / INVENTORY, target)
-    (run / INVENTORY).symlink_to(target)
+    _symlink_or_skip(run / INVENTORY, target)
     assert verify_run(run)['status'] == 'failed'
 
 
