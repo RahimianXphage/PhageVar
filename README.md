@@ -170,10 +170,20 @@ module hashes are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation and license
 
-MIT license for PhageVar: [LICENSE](LICENSE). External datasets, annotations and
-dependencies retain their own terms. Author and repository metadata must be approved
-before activating `CITATION.cff`; see [citation instructions](docs/CITATION.md).
-No paper, DOI, public repository URL or software citation is invented here.
+**License:** PhageVar is released under **CC0 1.0 Universal**
+(public domain dedication). See [`LICENSE`](LICENSE) for the full text.
+External datasets, annotations, and third-party dependencies retain their
+own license terms and are not relicensed by CC0.
 
-For paper preparation, [validation methods](paper/VALIDATION_METHODS.md) provides a
-draft grounded in the recorded evidence; it is not a completed submission.
+**Citation (requested, not legally required under CC0):** If you use
+PhageVar in your research, please cite our manuscript:
+
+> <It is not published yet>
+
+Please also cite the original sources of any external datasets, annotations, and
+benchmark material referenced in the documentation.
+
+**Note on commercial use:** CC0 does not restrict commercial use. We
+request, as a matter of scholarly courtesy, that commercial users contact
+the authors (<email>) before use and cite the manuscript — but this is a
+request, not a license condition.
