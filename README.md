@@ -176,14 +176,8 @@ External datasets, annotations, and third-party dependencies retain their
 own license terms and are not relicensed by CC0.
 
 **Citation (requested, not legally required under CC0):** If you use
-PhageVar in your research, please cite our manuscript:
-
-> <It is not published yet>
-
-Please also cite the original sources of any external datasets, annotations, and
-benchmark material referenced in the documentation.
+PhageVar in your research, please cite our manuscript: It is not published yet
 
 **Note on commercial use:** CC0 does not restrict commercial use. We
 request, as a matter of scholarly courtesy, that commercial users contact
-the authors (<email>) before use and cite the manuscript — but this is a
-request, not a license condition.
+the authors (rahimianmohammadreza66@gmail.com) before use and cite the manuscript.
