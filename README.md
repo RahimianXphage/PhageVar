@@ -170,14 +170,21 @@ module hashes are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation and license
 
-**License:** PhageVar is released under **CC0 1.0 Universal**
-(public domain dedication). See [`LICENSE`](LICENSE) for the full text.
-External datasets, annotations, and third-party dependencies retain their
-own license terms and are not relicensed by CC0.
+**License:** PhageVar is released under the **Apache License, Version 2.0**.
+See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) for the full text and
+attribution details. External datasets, annotations, and third-party
+dependencies retain their own license terms and are not relicensed by
+Apache 2.0.
 
-**Citation (requested, not legally required under CC0):** If you use
-PhageVar in your research, please cite our manuscript: It is not published yet
+**Manuscript:** in preparation — full citation, DOI and `CITATION.cff` will be
+added here once the paper is published.
 
-**Note on commercial use:** CC0 does not restrict commercial use. We
-request, as a matter of scholarly courtesy, that commercial users contact
-the authors (rahimianmohammadreza66@gmail.com) before use and cite the manuscript.
+**Citation (requested):** If you use PhageVar in your research, please cite
+our manuscript once it is available. Apache 2.0 does not require citation of
+the manuscript; this is a scholarly request. Citation metadata will be
+provided in `CITATION.cff`.
+
+**Commercial use:** Apache 2.0 permits commercial use. We ask, as a matter of
+scholarly courtesy, that commercial users contact the authors
+(rahimianmohammadreza66@gmail.com) before use and cite the manuscript once it
+is available.
