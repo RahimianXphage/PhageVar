@@ -37,7 +37,9 @@ BASE_FILES = frozenset(
 )
 TREE_FILES = frozenset(["tree_site_patterns.tsv", "tree_summary.json", "tree_used.nexus", "tree_splits.tsv"])
 OPTIONAL_PRF_FILES = frozenset(["prf_audit.json", "prf_sites.tsv"])
-TOP_LEVEL_CLEAN = frozenset(["report.html", "run_summary.md", "variants.tsv", "variant_effects.tsv", "consequences.tsv"])
+TOP_LEVEL_CLEAN = frozenset(
+    ["report.html", "run_summary.md", "variants.tsv", "variant_effects.tsv", "consequences.tsv"]
+)
 
 
 def _digest(path):
@@ -67,7 +69,7 @@ def write_inventory(run):
     manifest_path = run / "details" / "run_manifest.json"
     if not manifest_path.exists():
         manifest_path = run / "run_manifest.json"
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     files = []
     for name in sorted(_expected(manifest)):
         path = run / name
@@ -109,7 +111,7 @@ def verify_run(run):
     try:
         if inventory_path.is_symlink() or not inventory_path.is_file():
             raise ValueError("Inventory must be a regular file, not a symlink")
-        inventory = json.loads(inventory_path.read_text())
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
         if not isinstance(inventory, dict) or inventory.get("schema") != "phagevar.analysis-checksums.v1":
             raise ValueError("Unsupported checksum inventory schema")
         entries = inventory.get("files")
@@ -144,7 +146,7 @@ def verify_run(run):
             manifest_path = run / "details" / "run_manifest.json"
             if not manifest_path.exists():
                 manifest_path = run / "run_manifest.json"
-            expected = _expected(json.loads(manifest_path.read_text()))
+            expected = _expected(json.loads(manifest_path.read_text(encoding="utf-8")))
             if names != expected:
                 raise ValueError("Inventory does not cover the required analysis outputs")
         top_untracked = [
@@ -154,9 +156,7 @@ def verify_run(run):
         ]
         details_dir = run / "details"
         if details_dir.is_dir():
-            top_untracked.extend(
-                f"details/{p.name}" for p in details_dir.iterdir() if f"details/{p.name}" not in names
-            )
+            top_untracked.extend(f"details/{p.name}" for p in details_dir.iterdir() if f"details/{p.name}" not in names)
         report["untracked_entries"] = sorted(top_untracked)
         if not report["problems"]:
             report["status"] = "verified"

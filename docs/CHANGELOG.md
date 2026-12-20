@@ -1,5 +1,17 @@
 # Distribution changes
 
+## 0.16.3a0 — 20 December 2026
+
+Clean-layout downstream fixes, CLI error handling, PRF multi-junction audit, and adversarial test suite:
+
+- Fixed `--layout clean` compatibility across `comparison.py` (`compare_runs`), `review.py` (`write_review`), and `reporting.py` (`summarize`) by resolving files in both root and `details/`.
+- Caught `RuntimeError` in `cli.py` so missing/failing `PRFect` exits cleanly with code 2 instead of a raw Python traceback.
+- Updated `visualize.py` to display the PRF audit banner from `run_manifest.json` even when `--prf-predict` is not enabled.
+- Updated `prf.py` to scan all short-gap (`<=10 bp`) junctions in multi-part joined CDSs and removed unused `json` import.
+- Added explicit `encoding="utf-8"` to JSON reads in `integrity.py`, `comparison.py`, `review.py`, and `reporting.py`.
+- Added destructive/adversarial regression suite (`tests/test_adversarial_edge_cases.py`) covering clean-layout tampering, XSS escaping in `report.html`, invalid CLI/tree/MSA inputs, multi-junction PRF, and Unicode round-trips.
+- Regenerated `docs/FROZEN_ENGINE_SOURCE_SHA256.json` for all 23 modules in `0.16.3a0`.
+
 ## 0.16.2a0 — 20 December 2026
 
 Scientific edge-case handling, phage-scoped PRF auditing, clean output layout, and interactive visualization:

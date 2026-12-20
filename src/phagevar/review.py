@@ -14,6 +14,7 @@ from Bio.SeqFeature import ExactPosition
 
 from . import __version__
 from .boundaries import digest, write_json, write_table
+from .comparison import _resolve
 
 
 def _read(path, required=()):
@@ -109,34 +110,34 @@ EVENT_FIELDS = [
 def write_review(left, right, genbank, comparison, outdir):
     """Internal writer for a freshly validated comparison; verify source hashes."""
     left, right, comparison, outdir = map(Path, (left, right, comparison, outdir))
-    compared = json.loads((comparison / "comparison_summary.json").read_text())
+    compared = json.loads((comparison / "comparison_summary.json").read_text(encoding="utf-8"))
     data = {}
     for side, folder in [("left", left), ("right", right)]:
         for name, expected in compared["inputs"][side]["report_sha256"].items():
-            if digest(folder / name) != expected:
+            if digest(_resolve(folder, name)) != expected:
                 raise ValueError("Review source changed after comparison: " + side + "/" + name)
-        manifest = json.loads((folder / "run_manifest.json").read_text())
+        manifest = json.loads(_resolve(folder, "run_manifest.json").read_text(encoding="utf-8"))
         if digest(genbank) != manifest["inputs"]["genbank"]["sha256"]:
             raise ValueError("Review requires the exact analyzed GenBank file")
         data[side] = {
             "raw": {
                 r["variant_id"]: r
                 for r in _read(
-                    folder / "variants.tsv",
+                    _resolve(folder, "variants.tsv"),
                     ["variant_id", "sample", "class", "reference_position_1based", "ref", "alt"],
                 )
             },
             "normalized": {
                 r["variant_id"]: r
                 for r in _read(
-                    folder / "normalized_variants.tsv",
+                    _resolve(folder, "normalized_variants.tsv"),
                     ["variant_id", "normalized_position", "normalized_ref", "normalized_alt", "review_status"],
                 )
             },
             "cds": {
                 (r["sample"], r["feature_id"]): r
                 for r in _read(
-                    folder / "consequences.tsv",
+                    _resolve(folder, "consequences.tsv"),
                     ["sample", "feature_id", "variant_ids", "coding_length_alt", "net_frame_offset"],
                 )
             },
@@ -277,7 +278,7 @@ def review_runs(left, right, left_msa, right_msa, genbank, outdir, local_anchors
         if local_anchors:
             from .local_support import from_review
 
-            compared = json.loads((output / "comparison/comparison_summary.json").read_text())
+            compared = json.loads((output / "comparison/comparison_summary.json").read_text(encoding="utf-8"))
             summary["local_anchor_audit"] = from_review(
                 left_msa, right_msa, genbank, compared["reference_id"], output, output / "local_anchors", local_flank
             )

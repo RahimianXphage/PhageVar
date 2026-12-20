@@ -92,7 +92,7 @@ def _svg_genome_map(genome_len, annotations, variants):
         c = color_map.get(v.get("class", ""), "#64748b")
         var_marks.append(
             f'<line x1="{x:.1f}" y1="44" x2="{x:.1f}" y2="74" stroke="{c}" stroke-width="1.5" opacity="0.8">'
-            f'<title>{_esc(v.get("sample"))}: {_esc(v.get("class"))} @ {pos}</title></line>'
+            f"<title>{_esc(v.get('sample'))}: {_esc(v.get('class'))} @ {pos}</title></line>"
         )
 
     # CDS summary strip showing total CDS count and flagged status
@@ -107,7 +107,7 @@ def _svg_genome_map(genome_len, annotations, variants):
         fill = "#f59e0b" if "review" in st or ann.get("warning") else "#0ea5e9"
         cds_rects.append(
             f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="14" rx="2" fill="{fill}" opacity="0.85">'
-            f'<title>{_esc(ann.get("feature_id"))} (strand {ann.get("strand")}, {st})</title></rect>'
+            f"<title>{_esc(ann.get('feature_id'))} (strand {ann.get('strand')}, {st})</title></rect>"
         )
 
     return (
@@ -174,7 +174,9 @@ def render_report(run_dir, out_html=None):
     shown_effects = effects[:1500]
     unique_samples = sorted({e.get("sample", "") for e in shown_effects if e.get("sample")})
     unique_terms = sorted({e.get("term", "") for e in shown_effects if e.get("term")})
-    unique_statuses = sorted({e.get("interpretation_status", "") for e in shown_effects if e.get("interpretation_status")})
+    unique_statuses = sorted(
+        {e.get("interpretation_status", "") for e in shown_effects if e.get("interpretation_status")}
+    )
 
     effects_rows_html = "".join(
         "<tr "
@@ -186,18 +188,18 @@ def render_report(run_dir, out_html=None):
         f"<td><code>{_esc(e.get('feature_id') or '-')}</code></td>"
         f"<td>{_esc(e.get('gene') or '-')}</td>"
         f"<td><code>{_esc(e.get('term'))}</code></td>"
-        f"<td><span class=\"pill {'pill-ok' if e.get('interpretation_status') == 'evaluated' else 'pill-warn'}\">{_esc(e.get('interpretation_status'))}</span></td>"
+        f'<td><span class="pill {"pill-ok" if e.get("interpretation_status") == "evaluated" else "pill-warn"}">{_esc(e.get("interpretation_status"))}</span></td>'
         f"<td><code>{_esc(e.get('codon_ref'))}->{_esc(e.get('codon_alt'))}</code></td>"
         f"<td><code>{_esc(e.get('amino_acid_ref'))}->{_esc(e.get('amino_acid_alt'))}</code></td>"
-        f"<td class=\"warn-cell\">{_esc(e.get('warning'))}</td>"
+        f'<td class="warn-cell">{_esc(e.get("warning"))}</td>'
         "</tr>"
         for e in shown_effects
     )
 
     prf_banner = ""
-    if prf_audit:
-        ann_prf = prf_audit.get("annotation_prf_audit", {})
-        prfect_info = prf_audit.get("prfect", {})
+    ann_prf = prf_audit.get("annotation_prf_audit") or manifest.get("prf_audit") or {}
+    prfect_info = prf_audit.get("prfect", {})
+    if prf_audit or ann_prf.get("total_flagged_cds", 0) > 0:
         prf_banner = (
             '<div class="card notice">'
             f"<strong>PRF Audit:</strong> annotated <code>/ribosomal_slippage</code> CDS = {ann_prf.get('annotated_ribosomal_slippage_cds', 0)}, "
@@ -258,7 +260,7 @@ def render_report(run_dir, out_html=None):
       <div class="kpi"><div class="label">Variant Calls</div><div class="val">{var_calls}</div></div>
       <div class="kpi"><div class="label">CDS Features</div><div class="val">{cds_count}</div></div>
       <div class="kpi"><div class="label">Unresolved CDS</div><div class="val">{unresolved_cds}</div></div>
-      <div class="kpi"><div class="label">MSA QC</div><div class="val">{_esc(summary.get('msa_qc_status', 'n/a'))}</div></div>
+      <div class="kpi"><div class="label">MSA QC</div><div class="val">{_esc(summary.get("msa_qc_status", "n/a"))}</div></div>
     </div>
 
     {prf_banner}

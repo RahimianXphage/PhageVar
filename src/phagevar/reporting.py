@@ -8,7 +8,7 @@ from Bio import SeqIO
 
 from . import __version__
 from .boundaries import digest, write_json, write_table
-from .comparison import load, table
+from .comparison import _resolve, load, table
 
 DEFINITIONS = {
     "query_records": "MSA records other than the selected reference; duplicate genomes are retained, not independent isolates.",
@@ -78,7 +78,7 @@ def write_summary(run, msa, genbank, outdir):
     refid = manifest["reference_id"]
     if len(refs) != 1 or str(refs[0].seq).upper() != genomes[refid]:
         raise ValueError("Summary reference/GenBank identity mismatch")
-    counts = json.loads((run / "counts.json").read_text())
+    counts = json.loads(_resolve(run, "counts.json").read_text(encoding="utf-8"))
     queries = sorted(set(genomes) - {refid})
     if counts["variant_calls"] != len(raw) or counts["variant_classes"] != _count(r["class"] for r in raw):
         raise ValueError("Stored counts do not match original event records")
@@ -99,7 +99,8 @@ def write_summary(run, msa, genbank, outdir):
         ):
             raise ValueError("Normalized ledger does not retain matching original alleles")
     effects = table(
-        run / "variant_effects.tsv", ["sample", "variant_id", "feature_id", "gene", "term", "interpretation_status"]
+        _resolve(run, "variant_effects.tsv"),
+        ["sample", "variant_id", "feature_id", "gene", "term", "interpretation_status"],
     )
     feature_ids = {r["feature_id"] for r in annotations}
     for row in effects:
@@ -109,11 +110,11 @@ def write_summary(run, msa, genbank, outdir):
             raise ValueError("Effect feature ID is absent from the annotation audit")
     if counts["variant_effect_rows"] != len(effects) or counts["consequences"] != len(cds):
         raise ValueError("Stored effect/CDS counts do not match their tables")
-    qc = json.loads((run / "msa_qc.json").read_text())
+    qc = json.loads(_resolve(run, "msa_qc.json").read_text(encoding="utf-8"))
     qrows = {r["sample"]: r for r in qc["reference_comparisons"]}
-    hap = table(run / "haplotype_audit.tsv", ["sample", "status"])
+    hap = table(_resolve(run, "haplotype_audit.tsv"), ["sample", "status"])
     hrows = {r["sample"]: r for r in hap}
-    boundary = table(run / "boundary_variant_review.tsv", ["sample", "variant_id", "review_status"])
+    boundary = table(_resolve(run, "boundary_variant_review.tsv"), ["sample", "variant_id", "review_status"])
     if set(qrows) != set(queries) or set(hrows) != set(queries):
         raise ValueError("QC/haplotype sample inventory differs from the MSA")
     deleted = set()
@@ -207,7 +208,7 @@ def write_summary(run, msa, genbank, outdir):
         "input_roles": INPUT_ROLES,
         "optional_tree": manifest.get("optional_tree"),
         "parent_context_present": "parent" in manifest["inputs"],
-        "source_report_sha256": {name: digest(run / name) for name in SOURCE_FILES},
+        "source_report_sha256": {name: digest(_resolve(run, name)) for name in SOURCE_FILES},
         "input_sha256": {"msa": digest(msa), "genbank": digest(genbank)},
         "limitations": [
             "Counts describe the supplied alignment and annotation, not historical mutation events or functional damage.",

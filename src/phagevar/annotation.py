@@ -146,7 +146,9 @@ def audit_cds(record, feature, default_table=11, force_table=None, missing_table
             else "mismatch_requires_review"
         )
         if result["table_source"] == "default_assumption":
-            result["warning"] = f"Genetic code {table} assumed because transl_table is absent; no annotation was changed"
+            result["warning"] = (
+                f"Genetic code {table} assumed because transl_table is absent; no annotation was changed"
+            )
         elif result["table_source"] in ("operator_selected", "operator_override"):
             result["warning"] = f"Genetic code {table} selected by operator ({result['table_source']})"
         positions = list(feature.location)

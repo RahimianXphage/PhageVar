@@ -385,7 +385,10 @@ def main():
                 15: "Blepharisma / gut-phage TAG reassignment (TAG -> Q)",
             }
             if opts.all:
-                out = {tid: CodonTable.unambiguous_dna_by_id[tid].names[0] for tid in sorted(CodonTable.unambiguous_dna_by_id)}
+                out = {
+                    tid: CodonTable.unambiguous_dna_by_id[tid].names[0]
+                    for tid in sorted(CodonTable.unambiguous_dna_by_id)
+                }
             else:
                 out = common
             print(json.dumps(out, indent=2))
@@ -447,7 +450,7 @@ def main():
                     indent=2,
                 )
             )
-    except (ValueError, OSError, sqlite3.Error) as exc:
+    except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
         print(f"PhageVar error: {exc}", file=sys.stderr)
         return 2
     return 0

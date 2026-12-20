@@ -1,6 +1,5 @@
 """Phage-scoped programmed ribosomal frameshift (PRF) audit and optional PRFect runner."""
 
-import json
 import re
 import shutil
 import subprocess
@@ -88,8 +87,19 @@ def audit_annotated_prf(record):
             short_gap_unannotated_count += 1
         gaps = slippage_gap_positions(feat)
         parts = sorted(feat.location.parts, key=lambda p: int(p.start))
-        junction_0 = int(parts[0].end) if len(parts) >= 2 else int(feat.location.start)
-        motifs = _scan_slippery_motifs(seq, junction_0 - 15, junction_0 + 15)
+        junctions = [
+            int(left.end) for left, right in zip(parts, parts[1:]) if 0 <= int(right.start) - int(left.end) <= 10
+        ]
+        if not junctions:
+            junctions = [int(parts[0].end) if len(parts) >= 2 else int(feat.location.start)]
+        motifs = []
+        seen_motifs = set()
+        for j0 in junctions:
+            for m in _scan_slippery_motifs(seq, j0 - 15, j0 + 15):
+                key = (m["position_1based"], m["motif"])
+                if key not in seen_motifs:
+                    seen_motifs.add(key)
+                    motifs.append(m)
         rows.append(
             {
                 "feature_id": fid,
@@ -100,9 +110,7 @@ def audit_annotated_prf(record):
                 "join_parts": len(parts),
                 "min_join_gap_bp": gap_bp if gap_bp is not None else "",
                 "excluded_gap_positions_1based": ",".join(str(p + 1) for p in gaps),
-                "canonical_xxxyyyz_near_junction": ";".join(
-                    f"{m['motif']}@{m['position_1based']}" for m in motifs
-                ),
+                "canonical_xxxyyyz_near_junction": ";".join(f"{m['motif']}@{m['position_1based']}" for m in motifs),
                 "status": "annotated_ribosomal_slippage" if has_slip else "short_gap_join_review",
             }
         )
@@ -194,9 +202,7 @@ def run_prfect(genbank_path, allow_non_phage=False):
         )
     cmd = _find_prfect_cmd()
     if cmd is None:
-        raise RuntimeError(
-            "PRFect is not installed in the active environment. Install it with: pip install prfect"
-        )
+        raise RuntimeError("PRFect is not installed in the active environment. Install it with: pip install prfect")
     proc = subprocess.run([*cmd, str(gb_path)], capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         err = (proc.stderr or proc.stdout or "").strip()

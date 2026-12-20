@@ -4,7 +4,6 @@ import csv
 import json
 import sys
 
-import pytest
 from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqFeature import CompoundLocation, FeatureLocation, SeqFeature
@@ -16,7 +15,6 @@ from phagevar.comparison import load as load_run
 from phagevar.core import analyze
 from phagevar.integrity import TOP_LEVEL_CLEAN, verify_run
 from phagevar.prf import audit_annotated_prf, is_likely_phage, parse_prfect_output
-from phagevar.visualize import render_report
 
 
 def _make_record(seq_str, features, record_id="PHAGE_TEST", organism="Mycobacterium phage TestPhage"):
@@ -41,10 +39,7 @@ def _write_gbk_and_msa(tmp_path, record, sample_seq_map):
 
 def test_ribosomal_slippage_audit_and_excluded_gap_variant(tmp_path):
     # Two-part joined CDS: 0..9 (ATG GCT AAA) and 10..19 (TTT GGA TAA) -> 18 nt, 1-bp excluded gap at index 9 (pos 10)
-    # Put 'C' at index 9 (pos 10), and mutate it to 'T' in sample.
-    ref_seq = "ATGGCTAAACTTTGATAA" + "AAAAAAAAAA"
-    # Wait: part1 = 0..9 ("ATGGCTAAA"), gap = 9..10 ("C"), part2 = 10..19 ("TTTGATAAA"? let's make exact stop TAA at 16..19)
-    # 0..9 = ATGGCTAAA (9 bp), 9 = C, 10..19 = TTTGGATAA (9 bp) -> total 18 bp coding: ATG GCT AAA TTT GGA TAA
+    # 0..9 = ATGGCTAAA (9 bp), 9 = C (excluded gap), 10..19 = TTTGGATAA (9 bp) -> total 18 bp coding
     ref_seq = "ATGGCTAAACTTTGGATAA" + "GGGGGGGGGG"
     loc = CompoundLocation([FeatureLocation(0, 9, strand=1), FeatureLocation(10, 19, strand=1)])
     cds = SeqFeature(
@@ -82,7 +77,9 @@ def test_genetic_code_11_vs_1_gtg_to_gtt_and_override(tmp_path):
     # Reference starts with GTG GCT TAA (no /transl_table qualifier); sample mutates G->T at pos 3 (GTT GCT TAA)
     ref_seq = "GTGGCTTAA" + "CCCCCCCCCC"
     alt_seq = "GTTGCTTAA" + "CCCCCCCCCC"
-    cds = SeqFeature(FeatureLocation(0, 9, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_GTG"], "transl_table": ["11"]})
+    cds = SeqFeature(
+        FeatureLocation(0, 9, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_GTG"], "transl_table": ["11"]}
+    )
     cds_no_qual = SeqFeature(FeatureLocation(0, 9, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_GTG"]})
 
     rec_no_qual = _make_record(ref_seq, [cds_no_qual])
@@ -108,7 +105,7 @@ def test_genetic_code_11_vs_1_gtg_to_gtt_and_override(tmp_path):
 
     # Override even when /transl_table=11 is present in GenBank
     rec_with_11 = _make_record(ref_seq, [cds])
-    gbk2, msa2 = _write_gbk_and_msa(tmp_path / "sub", rec_with_11, {"mut": alt_seq}) if False else (tmp_path / "r2.gbk", tmp_path / "m2.fasta")
+    gbk2, msa2 = tmp_path / "r2.gbk", tmp_path / "m2.fasta"
     SeqIO.write([rec_with_11], gbk2, "genbank")
     msa2.write_text(f">{rec_with_11.id}\n{ref_seq}\n>mut\n{alt_seq}\n", encoding="utf-8")
     out_ovr = tmp_path / "run_ovr"
@@ -121,7 +118,9 @@ def test_genetic_code_15_tag_reassignment(tmp_path):
     # Table 15 reassigns TAG -> Q; mutating TAG -> CAG is synonymous in table 15, stop_lost in table 11
     ref_seq = "ATGTAGTGA" + "AAAAAAAAAA"
     alt_seq = "ATGCAGTGA" + "AAAAAAAAAA"
-    cds = SeqFeature(FeatureLocation(0, 9, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_T15"], "transl_table": ["15"]})
+    cds = SeqFeature(
+        FeatureLocation(0, 9, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_T15"], "transl_table": ["15"]}
+    )
     rec = _make_record(ref_seq, [cds])
     gbk, msa = _write_gbk_and_msa(tmp_path, rec, {"q_mut": alt_seq})
     out = tmp_path / "run_t15"
@@ -173,7 +172,9 @@ CDS     join(266..13468,13468..21555)
 def test_clean_layout_integrity_comparison_and_visualization(tmp_path, monkeypatch):
     ref_seq = "ATGGCTGCTAAATAA" + "CCCCCCCCCC"
     alt_seq = "ATGGCTGATAAATAA" + "CCCCCCCCCC"
-    cds = SeqFeature(FeatureLocation(0, 15, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_1"], "transl_table": ["11"]})
+    cds = SeqFeature(
+        FeatureLocation(0, 15, strand=1), type="CDS", qualifiers={"locus_tag": ["CDS_1"], "transl_table": ["11"]}
+    )
     rec = _make_record(ref_seq, [cds])
     gbk, msa = _write_gbk_and_msa(tmp_path, rec, {"s1": alt_seq})
 

@@ -343,9 +343,11 @@ def evaluate(
                 continue
             row = independent(v, m, proj)
             if prf_hits:
-                prf_note = "Overlaps PRFect predicted PRF region (" + ", ".join(
-                    f"dir={x.get('direction', '')} motif={x.get('motif', '')}" for x in prf_hits
-                ) + ")"
+                prf_note = (
+                    "Overlaps PRFect predicted PRF region ("
+                    + ", ".join(f"dir={x.get('direction', '')} motif={x.get('motif', '')}" for x in prf_hits)
+                    + ")"
+                )
                 row["warning"] = "; ".join(x for x in (row["warning"], prf_note) if x)
             effects.append(row)
             groups[(v["sample"], n)].append((v, proj, row))
