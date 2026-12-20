@@ -32,9 +32,12 @@ BASE_FILES = frozenset(
         "run_summary.md",
         "sample_summary.tsv",
         "CDS_translation_audit.tsv",
+        "report.html",
     ]
 )
 TREE_FILES = frozenset(["tree_site_patterns.tsv", "tree_summary.json", "tree_used.nexus", "tree_splits.tsv"])
+OPTIONAL_PRF_FILES = frozenset(["prf_audit.json", "prf_sites.tsv"])
+TOP_LEVEL_CLEAN = frozenset(["report.html", "run_summary.md", "variants.tsv", "variant_effects.tsv", "consequences.tsv"])
 
 
 def _digest(path):
@@ -48,13 +51,23 @@ def _digest(path):
 def _expected(manifest):
     if not isinstance(manifest, dict) or manifest.get("software") != "PhageVar":
         raise ValueError("Not a PhageVar analysis manifest")
-    return BASE_FILES | (TREE_FILES if "optional_tree" in manifest else frozenset())
+    names = set(BASE_FILES)
+    if "optional_tree" in manifest:
+        names |= TREE_FILES
+    if manifest.get("prf_audit_files"):
+        names |= OPTIONAL_PRF_FILES
+    if manifest.get("output_layout") == "clean":
+        return frozenset(n if n in TOP_LEVEL_CLEAN else f"details/{n}" for n in names)
+    return frozenset(names)
 
 
 def write_inventory(run):
     """Called only after a successful analyze and its readable reports finish."""
     run = Path(run)
-    manifest = json.loads((run / "run_manifest.json").read_text())
+    manifest_path = run / "details" / "run_manifest.json"
+    if not manifest_path.exists():
+        manifest_path = run / "run_manifest.json"
+    manifest = json.loads(manifest_path.read_text())
     files = []
     for name in sorted(_expected(manifest)):
         path = run / name
@@ -72,6 +85,11 @@ def write_inventory(run):
     with (run / INVENTORY).open("x", encoding="utf-8") as stream:
         stream.write(json.dumps(inventory, indent=2) + "\n")
     return inventory
+
+
+def _allowed_paths():
+    all_names = BASE_FILES | TREE_FILES | OPTIONAL_PRF_FILES
+    return all_names | frozenset(f"details/{n}" for n in all_names)
 
 
 def verify_run(run):
@@ -102,7 +120,7 @@ def verify_run(run):
             if not isinstance(item, dict):
                 raise ValueError("Invalid inventory entry")
             name = item.get("path")
-            if not isinstance(name, str) or name not in BASE_FILES | TREE_FILES or name in names:
+            if not isinstance(name, str) or name not in _allowed_paths() or name in names:
                 raise ValueError("Unexpected, unsafe or duplicate inventory path")
             names.add(name)
             if (
@@ -121,12 +139,25 @@ def verify_run(run):
                 report["problems"].append(f"Changed output: {name}")
             else:
                 report["verified_files"] += 1
-        # Read the manifest only after all declared hashes have passed.
+        expected = set()
         if not report["problems"]:
-            expected = _expected(json.loads((run / "run_manifest.json").read_text()))
+            manifest_path = run / "details" / "run_manifest.json"
+            if not manifest_path.exists():
+                manifest_path = run / "run_manifest.json"
+            expected = _expected(json.loads(manifest_path.read_text()))
             if names != expected:
                 raise ValueError("Inventory does not cover the required analysis outputs")
-        report["untracked_entries"] = sorted(p.name for p in run.iterdir() if p.name not in names | {INVENTORY})
+        top_untracked = [
+            p.name
+            for p in run.iterdir()
+            if p.name not in names | {INVENTORY} and not (p.name == "details" and p.is_dir())
+        ]
+        details_dir = run / "details"
+        if details_dir.is_dir():
+            top_untracked.extend(
+                f"details/{p.name}" for p in details_dir.iterdir() if f"details/{p.name}" not in names
+            )
+        report["untracked_entries"] = sorted(top_untracked)
         if not report["problems"]:
             report["status"] = "verified"
     except (ValueError, OSError, UnicodeError) as exc:

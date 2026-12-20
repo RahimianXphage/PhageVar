@@ -11,7 +11,7 @@ from Bio.Data import CodonTable
 from Bio.Seq import Seq
 from Bio.SeqFeature import ExactPosition
 
-from .annotation import audit_cds
+from .annotation import audit_cds, slippage_gap_positions
 
 FIELDS = [
     "sample",
@@ -79,9 +79,15 @@ def codon_effect(ref, alt, table, at_start=False):
     return ("synonymous_variant" if aa == ab else "missense_variant"), aa, ab
 
 
-def model(record, feature, index):
+def model(record, feature, index, default_table=11, force_table=None, missing_table_policy="default"):
     positions = list(feature.location)
-    audit = audit_cds(record, feature)
+    audit = audit_cds(
+        record,
+        feature,
+        default_table=default_table,
+        force_table=force_table,
+        missing_table_policy=missing_table_policy,
+    )
     offset = int(feature.qualifiers.get("codon_start", [1])[0]) - 1
     coding = str(feature.extract(record.seq)).upper()
     fid = feature.qualifiers.get("locus_tag", [f"CDS_{index + 1}"])[0]
@@ -97,6 +103,18 @@ def model(record, feature, index):
         status = "partial_CDS_not_supported"
     elif feature.location.strand not in (1, -1):
         status = "unsupported_strand"
+    table = int(audit["translation_table"]) if audit["translation_table"] != "" else int(default_table)
+    src = audit["table_source"]
+    assumption = (
+        f"Genetic code {table} assumed (transl_table absent)"
+        if src == "default_assumption"
+        else f"Genetic code {table} selected by operator ({src})"
+        if src in ("operator_selected", "operator_override")
+        else audit["warning"]
+        if src == "missing_unresolved"
+        else ""
+    )
+    has_slippage = "ribosomal_slippage" in feature.qualifiers
     return dict(
         feature=feature,
         positions=positions,
@@ -105,12 +123,12 @@ def model(record, feature, index):
         feature_id=fid,
         gene=feature.qualifiers.get("gene", [fid])[0],
         strand=feature.location.strand,
-        table=int(audit["translation_table"]) if audit["translation_table"] != "" else 11,
+        table=table,
         initiate=audit["start_status"] == "recognized_start",
         status=status,
-        assumption="Genetic code 11 assumed (transl_table absent)"
-        if audit["table_source"] == "default_assumption"
-        else "",
+        assumption=assumption,
+        has_slippage=has_slippage,
+        slippage_gaps=set(slippage_gap_positions(feature)) if has_slippage else set(),
     )
 
 
@@ -236,13 +254,41 @@ def reconstruct(m, coord, refaligned, sample, col=None):
     return "".join(segments)
 
 
-def evaluate(record, records, reference_id, coord, refaligned, variants):
-    models = [model(record, f, i) for i, f in enumerate(f for f in record.features if f.type == "CDS")]
+def evaluate(
+    record,
+    records,
+    reference_id,
+    coord,
+    refaligned,
+    variants,
+    default_table=11,
+    force_table=None,
+    missing_table_policy="default",
+    prf_predictions=None,
+):
+    models = [
+        model(
+            record,
+            f,
+            i,
+            default_table=default_table,
+            force_table=force_table,
+            missing_table_policy=missing_table_policy,
+        )
+        for i, f in enumerate(f for f in record.features if f.type == "CDS")
+    ]
     # Index genomic bases to every overlapping CDS, never just the first hit.
     by_pos = defaultdict(set)
+    slippage_by_pos = defaultdict(set)
     for n, m in enumerate(models):
         for p in m["positions"]:
             by_pos[p].add(n)
+        for p in m["slippage_gaps"]:
+            slippage_by_pos[p].add(n)
+    prf_by_pos = defaultdict(list)
+    for pred in prf_predictions or []:
+        for p in range(int(pred["start_0based"]), int(pred["end_0based"])):
+            prf_by_pos[p].append(pred)
     effects = []
     groups = defaultdict(list)
     for v in variants:
@@ -254,7 +300,16 @@ def evaluate(record, records, reference_id, coord, refaligned, variants):
             else ([p - 1, p] if kind == "insertion" else [p - 1])
         )
         hits = set().union(*(by_pos[q] for q in positions))
-        if not hits:
+        slip_hits = set().union(*(slippage_by_pos[q] for q in positions)) - hits
+        prf_hits = []
+        seen_prf = set()
+        for q in positions:
+            for pred in prf_by_pos.get(q, ()):
+                key = (pred.get("start_0based"), pred.get("end_0based"), pred.get("slippery_sequence"))
+                if key not in seen_prf:
+                    seen_prf.add(key)
+                    prf_hits.append(pred)
+        if not hits and not slip_hits and not prf_hits:
             row = dict.fromkeys(FIELDS, "")
             row.update(
                 sample=v["sample"],
@@ -265,14 +320,50 @@ def evaluate(record, records, reference_id, coord, refaligned, variants):
                 warning="May overlap annotated noncoding features; no regulatory effect inferred",
             )
             effects.append(row)
+        for n in sorted(slip_hits):
+            m = models[n]
+            row = dict.fromkeys(FIELDS, "")
+            row.update(
+                sample=v["sample"],
+                variant_id=v["variant_id"],
+                feature_id=m["feature_id"],
+                gene=m["gene"],
+                strand=m["strand"],
+                scope="independent_reference_allele",
+                term="ribosomal_slippage_region_variant",
+                interpretation_status="ribosomal_slippage_requires_review",
+                warning="Variant falls in an excluded gap of a /ribosomal_slippage joined CDS; translational frameshift impact requires specialized modeling",
+            )
+            effects.append(row)
+            groups[(v["sample"], n)].append((v, (0, 0, "", "ribosomal_slippage_region"), row))
         for n in sorted(hits):
             m = models[n]
             proj = projection(v, m)
             if proj is None:
                 continue
             row = independent(v, m, proj)
+            if prf_hits:
+                prf_note = "Overlaps PRFect predicted PRF region (" + ", ".join(
+                    f"dir={x.get('direction', '')} motif={x.get('motif', '')}" for x in prf_hits
+                ) + ")"
+                row["warning"] = "; ".join(x for x in (row["warning"], prf_note) if x)
             effects.append(row)
             groups[(v["sample"], n)].append((v, proj, row))
+        if prf_hits and not hits and not slip_hits:
+            prf_note = "; ".join(
+                f"PRFect predicted PRF region (dir={x.get('direction', '')}, motif={x.get('motif', '')}, slippery={x.get('slippery_sequence', '')})"
+                for x in prf_hits
+            )
+            row = dict.fromkeys(FIELDS, "")
+            row.update(
+                sample=v["sample"],
+                variant_id=v["variant_id"],
+                scope="independent_reference_allele",
+                term="predicted_prf_region_variant",
+                interpretation_status="prf_prediction_requires_review",
+                warning=prf_note,
+            )
+            effects.append(row)
     summaries = []
     joint = []
     reference_columns = {p - 1: k for k, p in enumerate(coord) if p is not None}

@@ -1,5 +1,22 @@
 # Distribution changes
 
+## 0.16.2a0 — 20 December 2026
+
+Scientific edge-case handling, phage-scoped PRF auditing, clean output layout, and interactive visualization:
+
+- **Ribosomal slippage & phage PRF (`annotation.py`, `effects.py`, `prf.py`):**
+  - Flagged `/ribosomal_slippage` CDSs as `ribosomal_slippage_requires_review` and reported variants in excluded `join` gaps as `ribosomal_slippage_region_variant` instead of `outside_CDS`.
+  - Added warnings for unannotated short-gap (`<=10 bp`) same-strand joined CDSs and native `XXXYYYZ` slippery motif auditing (`audit_annotated_prf`).
+  - Added optional phage-scoped [PRFect](https://github.com/deprekate/prfect) integration (`phagevar prf --run-prfect`, `analyze --prf-predict`) with `is_likely_phage` guard.
+- **Selectable translation tables (`annotation.py`, `effects.py`, `cli.py`):**
+  - Added `--transl-table <id|require>`, `--override-transl-table`, and `phagevar tables` so operators can choose genetic codes (e.g. `1`, `4`, `11`, `15`) or leave unannotated CDSs unresolved.
+- **Clean output layout & interactive HTML visualization (`core.py`, `integrity.py`, `comparison.py`, `visualize.py`):**
+  - Added `--layout clean` (CLI default: top-level `report.html`, `run_summary.md`, `variants.tsv`, `variant_effects.tsv`, `consequences.tsv`, `result_checksums.json`, and technical files under `details/`) alongside `--layout flat`.
+  - Added zero-dependency `report.html` generation (`phagevar visualize --run <outdir>`) with inline SVG genome/variant charts and filterable effects table.
+- **Testing & integrity:**
+  - Added `tests/test_biological_edge_cases.py` covering ribosomal slippage, genetic codes `1`/`11`/`15`/`require`, PRFect output parsing, phage scope guard, clean layout, and HTML visualization.
+  - Regenerated `docs/FROZEN_ENGINE_SOURCE_SHA256.json` for all 23 modules in `0.16.2a0`.
+
 ## 0.16.1a0 — 12 December 2026
 
 Cross-platform hygiene, edge-case fixes and release-readiness cleanup:

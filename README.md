@@ -8,7 +8,7 @@ GenBank reference. It reports supported SNVs and alignment-gap indels, independe
 feature effects, combined sample/CDS projections and explicit uncertainty. Overlapping
 CDSs are assessed separately.
 
-**Status:** experimental research alpha, engine **0.16.0a0**. The tested MSA-first
+**Status:** experimental research alpha, engine **0.16.2a0**. The tested MSA-first
 workflow is usable; the full proposed product is not complete. No general biological
 accuracy or superiority over another annotator is claimed.
 
@@ -63,16 +63,51 @@ Invoke those commands using the installed environment's Python. If QC reports
 Diagnostics are heuristic; they do not automatically reverse, rotate or repair genomes.
 `run-verify` checks output integrity, not biological correctness.
 
-Start reading `results/run_summary.md`. Important outputs include:
+Start reading `results/report.html` (interactive visual report) and `results/run_summary.md`.
+By default (`--layout clean`), the CLI keeps key human-facing files at the top level and places
+technical audit/provenance files inside `results/details/` (use `--layout flat` for the legacy flat layout):
 
 | File | Meaning |
 | --- | --- |
+| `report.html` | Self-contained interactive HTML report with genome map, charts and filterable effects table |
+| `run_summary.md` | Concise Markdown run summary and unit definitions |
 | `variants.tsv` | Definite sample-specific SNVs and supported pure gap-run events |
-| `variant_effects.tsv` | Independent event/feature effects, including overlapping CDSs |
+| `variant_effects.tsv` | Independent event/feature effects, including overlapping CDSs and slippage regions |
 | `consequences.tsv` | Combined sample/CDS projections; not additional mutation counts |
-| `annotation_checks.tsv` | Reference CDS extraction/translation checks and limitations |
-| `msa_qc.json` | Orientation, placement, ambiguity and other review diagnostics |
-| `normalized_variants.tsv` | Independent pure-allele normalization, separate from effect calculation |
+| `result_checksums.json` | Integrity inventory for the completed run (covers both root and `details/`) |
+| `details/annotation_checks.tsv` | Reference CDS extraction/translation checks, genetic code source and limitations |
+| `details/msa_qc.json` | Orientation, placement, ambiguity and other review diagnostics |
+| `details/normalized_variants.tsv` | Independent pure-allele normalization, separate from effect calculation |
+
+You can also regenerate the HTML visualization for any existing run at any time:
+
+```bash
+python -m phagevar visualize --run results
+```
+
+### Genetic code selection
+
+By default, CDSs without a `/transl_table` GenBank qualifier use NCBI table `11` (most tailed phages).
+Operators can choose another table, require explicit `/transl_table` annotations, or override existing qualifiers:
+
+```bash
+python -m phagevar tables
+python -m phagevar analyze --msa MSA.fasta --genbank reference.gbk --reference-id REF_ID --transl-table 15 --outdir results
+python -m phagevar analyze --msa MSA.fasta --genbank reference.gbk --reference-id REF_ID --transl-table require --outdir results
+```
+
+### Programmed ribosomal frameshifting (PRF) and optional PRFect
+
+CDSs carrying `/ribosomal_slippage` are flagged as `ribosomal_slippage_requires_review`, and variants
+falling inside excluded `join` gaps are reported as `ribosomal_slippage_region_variant` instead of `outside_CDS`.
+Short-gap (`<=10 bp`) same-strand joined CDSs without `/ribosomal_slippage` also receive a review warning.
+
+For phage-scoped PRF prediction with [PRFect](https://github.com/deprekate/prfect) (optional dependency: `pip install prfect`):
+
+```bash
+python -m phagevar prf --genbank reference.gbk --outdir prf-audit --run-prfect
+python -m phagevar analyze --msa MSA.fasta --genbank reference.gbk --reference-id REF_ID --prf-predict --outdir results
+```
 
 The demo writes `demo-results`. It intentionally includes an unknown base:
 `review_required` and two unsupported combined CDS projections are expected. It
@@ -92,8 +127,11 @@ support is not established. Use your own MSA without installing this dependency.
 
 ## Validation
 
-- A fresh Linux run passed **282 regression tests, with zero skips**, including
-  optional affine-alignment tests; the original tests and fixtures are included.
+- A fresh Linux (WSL2) run of `0.16.2a0` passed **277 regression and biological edge-case tests**
+  (11 optional `pywfa` tests skipped without a C compiler), and native Windows passed **275 tests**
+  (13 skipped: 11 optional `pywfa` + 2 Windows symlink-privilege checks).
+- The original 282-test regression suite plus 6 new biological edge-case, clean-layout and
+  visualization tests (`288` total) are included in `tests/`.
 - User-run Windows and WSL checks passed the synthetic demo, Seq111 candidate replay
   and U136B five-isolate panel within their documented scopes.
 - A fresh WSL SnpEff 5.4c comparison agreed on 29 eligible coding SNV terms, 22 explicit

@@ -19,10 +19,20 @@ def table(path, required):
         return list(reader)
 
 
+def _resolve(run, name):
+    direct = run / name
+    if direct.exists():
+        return direct
+    nested = run / "details" / name
+    if nested.exists():
+        return nested
+    return direct
+
+
 def load(run, msa):
     run = Path(run)
     msa = Path(msa)
-    manifest = json.loads((run / "run_manifest.json").read_text())
+    manifest = json.loads(_resolve(run, "run_manifest.json").read_text())
     if manifest.get("software") != "PhageVar":
         raise ValueError("Expected a PhageVar analysis manifest")
     if digest(msa) != manifest.get("inputs", {}).get("msa", {}).get("sha256"):
@@ -39,10 +49,10 @@ def load(run, msa):
     if hashlib.sha256(genomes[ref].encode()).hexdigest() != manifest.get("reference_sequence_sha256"):
         raise ValueError("Manifest reference sequence hash does not match MSA")
     normalized = table(
-        run / "normalized_variants.tsv",
+        _resolve(run, "normalized_variants.tsv"),
         ["sample", "variant_id", "class", "normalized_position", "normalized_ref", "normalized_alt", "review_status"],
     )
-    raw = table(run / "variants.tsv", ["sample", "variant_id", "class", "reference_position_1based", "ref", "alt"])
+    raw = table(_resolve(run, "variants.tsv"), ["sample", "variant_id", "class", "reference_position_1based", "ref", "alt"])
     if Counter((r["sample"], r["variant_id"], r["class"]) for r in raw) != Counter(
         (r["sample"], r["variant_id"], r["class"]) for r in normalized
     ):
@@ -52,10 +62,10 @@ def load(run, msa):
         raise ValueError("Variant IDs must be unique within each run")
     if any(r["sample"] not in genomes or r["sample"] == ref for r in normalized):
         raise ValueError("Event sample ID is not a query in the supplied MSA")
-    annotation = table(run / "annotation_checks.tsv", ["feature_id", "validation_status", "predicted_protein"])
+    annotation = table(_resolve(run, "annotation_checks.tsv"), ["feature_id", "validation_status", "predicted_protein"])
     if len({r["feature_id"] for r in annotation}) != len(annotation):
         raise ValueError("Feature IDs must be unique for run comparison")
-    cds = table(run / "consequences.tsv", ["sample", "feature_id", "interpretation_status", "protein_alt", "term"])
+    cds = table(_resolve(run, "consequences.tsv"), ["sample", "feature_id", "interpretation_status", "protein_alt", "term"])
     if len({(r["sample"], r["feature_id"]) for r in cds}) != len(cds):
         raise ValueError("Duplicate combined CDS summary row")
     if any(r["sample"] not in genomes or r["feature_id"] not in {a["feature_id"] for a in annotation} for r in cds):

@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from Bio import AlignIO, SeqIO
+from Bio.Data import CodonTable
 
 from . import __version__
 from .annotation import audit_cds
@@ -40,7 +41,21 @@ def analyze(
     parent_id=None,
     parent_format="auto",
     boundary_window=100,
+    default_table=11,
+    force_table=None,
+    missing_table_policy="default",
+    prf_predict=False,
+    allow_non_phage_prf=False,
+    output_layout="flat",
 ):
+    if int(default_table) not in CodonTable.unambiguous_dna_by_id:
+        raise ValueError(f"Unsupported NCBI translation table: {default_table}")
+    if force_table is not None and int(force_table) not in CodonTable.unambiguous_dna_by_id:
+        raise ValueError(f"Unsupported NCBI translation table: {force_table}")
+    if missing_table_policy not in ("default", "unresolved"):
+        raise ValueError(f"Unsupported missing_table_policy: {missing_table_policy}")
+    if output_layout not in ("flat", "clean"):
+        raise ValueError(f"Unsupported output_layout: {output_layout}")
     msa, genbank, outdir = Path(msa), Path(genbank), Path(outdir)
     alignment = AlignIO.read(str(msa), "fasta")
     records = list(alignment)
@@ -98,7 +113,7 @@ def analyze(
     elif tree_rooting != "unrooted":
         raise ValueError("A rooting option requires --tree")
     if any(
-        (outdir / name).exists() or (outdir / name).is_symlink()
+        (outdir / name).exists() or (outdir / name).is_symlink() or (outdir / "details" / name).exists()
         for name in ["variants.tsv", "consequences.tsv", "run_manifest.json", "result_checksums.json"]
     ):
         raise ValueError(
@@ -201,14 +216,41 @@ def analyze(
                 continue
             i += 1
 
+    from .prf import audit_annotated_prf, run_prfect, write_prf_audit
+
+    prf_summary, prf_rows = audit_annotated_prf(reference)
+    prfect_result = None
+    if prf_predict:
+        prfect_result = run_prfect(genbank, allow_non_phage=allow_non_phage_prf)
+
     cds_features = [f for f in reference.features if f.type == "CDS"]
     audits = [
-        dict(feature_id=f.qualifiers.get("locus_tag", [f"CDS_{i + 1}"])[0], **audit_cds(reference, f))
+        dict(
+            feature_id=f.qualifiers.get("locus_tag", [f"CDS_{i + 1}"])[0],
+            **audit_cds(
+                reference,
+                f,
+                default_table=default_table,
+                force_table=force_table,
+                missing_table_policy=missing_table_policy,
+            ),
+        )
         for i, f in enumerate(cds_features)
     ]
     for i, v in enumerate(variants, 1):
         v["variant_id"] = f"PV{i:08d}"
-    effects, consequences, joint = evaluate(reference, records, ref.id, coord, refaligned, variants)
+    effects, consequences, joint = evaluate(
+        reference,
+        records,
+        ref.id,
+        coord,
+        refaligned,
+        variants,
+        default_table=default_table,
+        force_table=force_table,
+        missing_table_policy=missing_table_policy,
+        prf_predictions=prfect_result["predictions"] if prfect_result else None,
+    )
 
     from .haplotypes import FIELDS as HAPLOTYPE_FIELDS
     from .haplotypes import audit as audit_haplotypes
@@ -383,9 +425,20 @@ def analyze(
 
         write_context(tree_data[0], tree_data[1], records, coord, outdir)
         manifest["optional_tree"] = tree_data[1]
+    manifest["output_layout"] = output_layout
+    manifest["translation_table_config"] = {
+        "default_table": int(default_table),
+        "force_table": int(force_table) if force_table is not None else None,
+        "missing_table_policy": missing_table_policy,
+    }
+    manifest["prf_audit"] = prf_summary
+    if prf_predict:
+        write_prf_audit(prf_summary, prf_rows, outdir, prfect_result=prfect_result, create_dir=False)
+        manifest["prf_audit_files"] = True
     manifest["result_integrity"] = {"inventory": "result_checksums.json", "scope": "completed analyze outputs only"}
     manifest["readable_summary"] = {
         "report": "run_summary.md",
+        "visual_report": "report.html",
         "counts_and_definitions": "run_summary.json",
         "samples": "sample_summary.tsv",
         "CDS_translations": "CDS_translation_audit.tsv",
@@ -394,7 +447,17 @@ def analyze(
     from .reporting import write_summary
 
     write_summary(outdir, msa, genbank, outdir)
-    from .integrity import write_inventory
+    from .visualize import render_report
+
+    render_report(outdir)
+    from .integrity import TOP_LEVEL_CLEAN, write_inventory
+
+    if output_layout == "clean":
+        details_dir = outdir / "details"
+        details_dir.mkdir(exist_ok=True)
+        for item in list(outdir.iterdir()):
+            if item.is_file() and item.name not in TOP_LEVEL_CLEAN:
+                item.replace(details_dir / item.name)
 
     write_inventory(outdir)
     return summary

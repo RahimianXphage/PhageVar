@@ -25,7 +25,36 @@ def gap_overlaps(feature, coord, ref, alt):
     return False
 
 
-def audit_cds(record, feature, default_table=11):
+def slippage_gap_positions(feature):
+    """Return sorted 0-based reference positions in excluded gaps of same-strand joined parts."""
+    parts = list(feature.location.parts)
+    if len(parts) < 2:
+        return []
+    strands = {p.strand for p in parts}
+    if len(strands) != 1:
+        return []
+    strand = next(iter(strands))
+    ordered = sorted(parts, key=lambda p: int(p.start))
+    gaps = set()
+    for left, right in zip(ordered, ordered[1:]):
+        l_end, r_start = int(left.end), int(right.start)
+        if r_start > l_end and r_start - l_end <= 10:
+            gaps.update(range(l_end, r_start))
+    return sorted(gaps) if strand in (1, -1) else []
+
+
+def short_join_gap_bp(feature):
+    """Return minimum gap length (0..10 bp) between consecutive same-strand join parts, or None."""
+    parts = list(feature.location.parts)
+    if len(parts) < 2 or len({p.strand for p in parts}) != 1:
+        return None
+    ordered = sorted(parts, key=lambda p: int(p.start))
+    gaps = [int(right.start) - int(left.end) for left, right in zip(ordered, ordered[1:])]
+    short = [g for g in gaps if 0 <= g <= 10]
+    return min(short) if short else None
+
+
+def audit_cds(record, feature, default_table=11, force_table=None, missing_table_policy="default"):
     q = feature.qualifiers
     result = {
         "strand": feature.location.strand,
@@ -40,7 +69,22 @@ def audit_cds(record, feature, default_table=11):
         "warning": "",
     }
     try:
-        table = int(q.get("transl_table", [default_table])[0])
+        if force_table is not None:
+            table = int(force_table)
+            result["table_source"] = "operator_override" if "transl_table" in q else "operator_selected"
+        elif "transl_table" in q:
+            table = int(q["transl_table"][0])
+            result["table_source"] = "qualifier"
+        elif missing_table_policy == "unresolved":
+            result["table_source"] = "missing_unresolved"
+            result["validation_status"] = "missing_transl_table_requires_review"
+            result["warning"] = (
+                "Feature lacks /transl_table qualifier; specify --transl-table or annotate /transl_table to evaluate"
+            )
+            return result
+        else:
+            table = int(default_table)
+            result["table_source"] = "default_assumption"
         offset = int(q.get("codon_start", [1])[0]) - 1
         result.update(translation_table=table, codon_start=offset + 1)
         if offset not in (0, 1, 2):
@@ -59,6 +103,12 @@ def audit_cds(record, feature, default_table=11):
         )
         if "pseudo" in q or "pseudogene" in q:
             result["validation_status"] = "pseudogene"
+            return result
+        if "ribosomal_slippage" in q:
+            result["validation_status"] = "ribosomal_slippage_requires_review"
+            result["warning"] = (
+                "CDS carries /ribosomal_slippage qualifier; programmed ribosomal frameshifting requires specialized review"
+            )
             return result
         if "transl_except" in q or "exception" in q:
             result["validation_status"] = "exception_requires_review"
@@ -96,7 +146,9 @@ def audit_cds(record, feature, default_table=11):
             else "mismatch_requires_review"
         )
         if result["table_source"] == "default_assumption":
-            result["warning"] = "Genetic code 11 assumed because transl_table is absent; no annotation was changed"
+            result["warning"] = f"Genetic code {table} assumed because transl_table is absent; no annotation was changed"
+        elif result["table_source"] in ("operator_selected", "operator_override"):
+            result["warning"] = f"Genetic code {table} selected by operator ({result['table_source']})"
         positions = list(feature.location)
         if len(positions) != len(set(positions)):
             result["warning"] = "; ".join(
@@ -104,6 +156,15 @@ def audit_cds(record, feature, default_table=11):
                 for x in [
                     result["warning"],
                     "Joined CDS reuses reference coordinates; consequence mapping requires explicit support",
+                ]
+                if x
+            )
+        if short_join_gap_bp(feature) is not None and "ribosomal_slippage" not in q:
+            result["warning"] = "; ".join(
+                x
+                for x in [
+                    result["warning"],
+                    "Short-gap joined CDS (<=10 bp); inspect for unannotated programmed ribosomal frameshifting",
                 ]
                 if x
             )

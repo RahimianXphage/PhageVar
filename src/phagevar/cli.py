@@ -31,6 +31,32 @@ def main():
         action="store_true",
         help="Expert diagnostic override for blocked MSA; warnings remain in reports",
     )
+    cmd.add_argument(
+        "--transl-table",
+        default="11",
+        help="NCBI translation table ID (e.g. 1, 4, 11, 15) when /transl_table is absent, or 'require' to leave unannotated CDSs unresolved",
+    )
+    cmd.add_argument(
+        "--override-transl-table",
+        action="store_true",
+        help="Apply --transl-table even when a CDS already has a /transl_table qualifier",
+    )
+    cmd.add_argument(
+        "--layout",
+        choices=["clean", "flat"],
+        default="clean",
+        help="Output folder layout: 'clean' keeps key reports at root and technical files in details/ (default); 'flat' places all files in outdir",
+    )
+    cmd.add_argument(
+        "--prf-predict",
+        action="store_true",
+        help="Run phage-scoped PRFect prediction (requires 'pip install prfect') and flag predicted PRF sites",
+    )
+    cmd.add_argument(
+        "--allow-non-phage-prf",
+        action="store_true",
+        help="Allow running PRFect even when the GenBank record does not match bacteriophage metadata",
+    )
     for name, help_text in [
         ("align", "Create an optional global affine alignment from unaligned genomes"),
         ("sensitivity", "Align and analyze with two fixed settings; retain sensitivity and review statuses"),
@@ -158,6 +184,18 @@ def main():
         "run-verify", help="Check saved analysis output integrity; does not validate biological accuracy"
     )
     run_verify.add_argument("--run", required=True)
+    tables_cmd = commands.add_parser("tables", help="List common NCBI translation tables used in phage genomes")
+    tables_cmd.add_argument("--all", action="store_true", help="List all NCBI tables supported by Biopython")
+    prf_cmd = commands.add_parser(
+        "prf", help="Audit a phage GenBank for /ribosomal_slippage and optional PRFect predictions"
+    )
+    prf_cmd.add_argument("--genbank", required=True)
+    prf_cmd.add_argument("--outdir", required=True)
+    prf_cmd.add_argument("--run-prfect", action="store_true", help="Also run PRFect (requires 'pip install prfect')")
+    prf_cmd.add_argument("--allow-non-phage", action="store_true", help="Override phage-only check for PRFect")
+    vis_cmd = commands.add_parser("visualize", help="Generate interactive report.html for an existing PhageVar run")
+    vis_cmd.add_argument("--run", required=True)
+    vis_cmd.add_argument("--out", help="Optional output HTML path (defaults to <run>/report.html)")
     opts = parser.parse_args()
     try:
         if opts.command == "run-verify":
@@ -337,7 +375,53 @@ def main():
             write_report(report, opts.outdir)
             print(json.dumps(report, indent=2))
             return 2 if report["status"] == "blocked" else 0
+        if opts.command == "tables":
+            from Bio.Data import CodonTable
+
+            common = {
+                1: "Standard (GenBank default when /transl_table is absent)",
+                4: "Mycoplasma / Spiroplasma (UGA -> W)",
+                11: "Bacterial, Archaeal and Plant Plastid (most tailed phages)",
+                15: "Blepharisma / gut-phage TAG reassignment (TAG -> Q)",
+            }
+            if opts.all:
+                out = {tid: CodonTable.unambiguous_dna_by_id[tid].names[0] for tid in sorted(CodonTable.unambiguous_dna_by_id)}
+            else:
+                out = common
+            print(json.dumps(out, indent=2))
+            return 0
+        if opts.command == "prf":
+            from Bio import SeqIO
+
+            from .prf import audit_annotated_prf, run_prfect, write_prf_audit
+
+            recs = list(SeqIO.parse(opts.genbank, "genbank"))
+            if len(recs) != 1:
+                raise ValueError("PhageVar prf requires a single-record GenBank file")
+            summary, rows = audit_annotated_prf(recs[0])
+            prfect_res = run_prfect(opts.genbank, allow_non_phage=opts.allow_non_phage) if opts.run_prfect else None
+            payload = write_prf_audit(summary, rows, opts.outdir, prfect_result=prfect_res, create_dir=True)
+            print(json.dumps(payload, indent=2))
+            return 0
+        if opts.command == "visualize":
+            from .visualize import render_report
+
+            html_path = render_report(opts.run, opts.out)
+            print(json.dumps({"report": html_path}, indent=2))
+            return 0
         if opts.command == "analyze":
+            if opts.transl_table == "require":
+                if opts.override_transl_table:
+                    raise ValueError("--override-transl-table cannot be combined with --transl-table require")
+                default_table, force_table, missing_policy = 11, None, "unresolved"
+            else:
+                try:
+                    tid = int(opts.transl_table)
+                except ValueError as exc:
+                    raise ValueError("--transl-table must be an integer NCBI table ID or 'require'") from exc
+                default_table = tid
+                force_table = tid if opts.override_transl_table else None
+                missing_policy = "default"
             print(
                 json.dumps(
                     analyze(
@@ -353,6 +437,12 @@ def main():
                         parent_id=opts.parent_id,
                         parent_format=opts.parent_format,
                         boundary_window=opts.boundary_window,
+                        default_table=default_table,
+                        force_table=force_table,
+                        missing_table_policy=missing_policy,
+                        prf_predict=opts.prf_predict,
+                        allow_non_phage_prf=opts.allow_non_phage_prf,
+                        output_layout=opts.layout,
                     ),
                     indent=2,
                 )
