@@ -1,5 +1,12 @@
 # Distribution changes
 
+## 0.16.3b0 — 21 December 2026
+
+Beta release promotion (`0.16.3a0` → `0.16.3b0`):
+
+- Synchronized package, runtime, and demonstration version strings to `0.16.3b0` across `pyproject.toml`, `src/phagevar/__init__.py`, `run_example.py`, and `README.md`.
+- Regenerated `docs/FROZEN_ENGINE_SOURCE_SHA256.json` for `0.16.3b0`.
+
 ## 0.16.3a0 — 20 December 2026
 
 Clean-layout downstream fixes, CLI error handling, PRF multi-junction audit, and adversarial test suite:

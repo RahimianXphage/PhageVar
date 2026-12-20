@@ -8,7 +8,7 @@ GenBank reference. It reports supported SNVs and alignment-gap indels, independe
 feature effects, combined sample/CDS projections and explicit uncertainty. Overlapping
 CDSs are assessed separately.
 
-**Status:** experimental research alpha, engine **0.16.2a0**. The tested MSA-first
+**Status:** research beta, engine **0.16.3b0**. The tested MSA-first
 workflow is usable; the full proposed product is not complete. No general biological
 accuracy or superiority over another annotator is claimed.
 

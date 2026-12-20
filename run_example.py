@@ -19,7 +19,7 @@ def main():
     probe = "import phagevar,pathlib,hashlib,json; p=pathlib.Path(phagevar.__file__).parent; print(json.dumps({'version':phagevar.__version__,'files':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.glob('*.py')}}))"
     installed = json.loads(subprocess.check_output([sys.executable, "-I", "-c", probe], env=env, text=True))
     frozen = json.loads((ROOT / "docs/FROZEN_ENGINE_SOURCE_SHA256.json").read_text())
-    if installed["version"] != "0.16.3a0" or installed["files"] != frozen:
+    if installed["version"] != "0.16.3b0" or installed["files"] != frozen:
         raise RuntimeError("Example requires the bundled frozen engine; use its virtual environment")
     cmd = [
         sys.executable,
