@@ -8,7 +8,7 @@ description = "MSA-first bacteriophage variant analysis with direct GenBank inte
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["biopython>=1.81"]
-license = "MIT"
+license = "Apache-2.0"
 license-files = ["LICENSE"]
 [project.optional-dependencies]
 dev = ["pytest>=7"]

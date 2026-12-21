@@ -187,3 +187,14 @@ provided in `CITATION.cff`.
 scholarly courtesy, that commercial users contact the authors
 (rahimianmohammadreza66@gmail.com) before use and cite the manuscript once it
 is available.
+
+### Third-party tools and licenses
+
+- **PRFect** (`https://github.com/deprekate/prfect`, **GPL-3.0**; McNair et al., 2024):
+  Optional external CLI tool for programmed ribosomal frameshift prediction. No PRFect
+  source code or binaries are included in or distributed with PhageVar; when `--prf-predict`
+  or `phagevar prf --run-prfect` is used, PhageVar invokes a user-installed `prfect`
+  executable as a separate subprocess.
+- **SnpEff** (`https://github.com/pcingola/SnpEff`, **MIT**; Cingolani et al., 2012):
+  Independent external variant-annotation tool used solely as a local benchmark comparator
+  (`SnpEff 5.4c`). No SnpEff code or JAR files are distributed with PhageVar.

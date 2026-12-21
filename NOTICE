@@ -1,0 +1,12 @@
+PhageVar
+Copyright 2026 PhageVar Authors
+
+This product includes software developed for the PhageVar project and is
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+External third-party tools referenced by PhageVar (not bundled or distributed
+with this software) retain their own licenses:
+- PRFect (https://github.com/deprekate/prfect): GNU General Public License v3.0 (GPL-3.0).
+  Optional external CLI tool invoked as a separate subprocess only when installed by the user.
+- SnpEff (https://github.com/pcingola/SnpEff): MIT License.
+  Independent external comparator used solely in local benchmark evaluations.
