@@ -9,8 +9,7 @@ feature effects, combined sample/CDS projections and explicit uncertainty. Overl
 CDSs are assessed separately.
 
 **Status:** research beta, engine **0.16.3b0**. The tested MSA-first
-workflow is usable; the full proposed product is not complete. No general biological
-accuracy or superiority over another annotator is claimed.
+workflow is usable. The manuscript is ready to submit.
 
 ## Install
 
